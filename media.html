@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>الفيديوهات والملخصات | مراجعة AI</title>
+<meta name="description" content="فيديو وملخص لكل محاضرة من السبعة في المنهج، في مكان واحد، مع لينكات مباشرة لكل ملف.">
+<link rel="stylesheet" href="assets/style.css?v=2a91f7c4">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('aifinal.v1.en');}catch(e){}var t=localStorage.getItem('aifinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('aifinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="media">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">AI</span>
+    <span class="bt"><b>مراجعة AI</b><span>ARTIFICIAL INTELLIGENCE · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (A*، resolution، KNN)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div><div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · مقدمة</span><span class="tag">24 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Uninformed</span><span class="tag">26 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · Informed</span><span class="tag">25 MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · Adversarial</span><span class="tag">27 MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 6 · Local و GA</span><span class="tag">23 MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Logic</span><span class="tag">27 MCQ</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 8 · Learning</span><span class="tag">27 MCQ</span></a>
+</div><div class="nav-group"><p class="gl">المراجعة</p>
+<a class="nav-link active" href="media.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">الفيديوهات والملخصات</span><span class="tag">7</span></a>
+<a class="nav-link" href="review.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">بنك الأسئلة</span><span class="tag">179</span></a>
+<a class="nav-link" href="essays.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">المقالية محلولة</span><span class="tag">6</span></a>
+<a class="nav-link" href="midterms.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">الميدتيرمات محلولة</span><span class="tag">40</span></a>
+<a class="nav-link" href="past-papers.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">امتحانات سابقة</span><span class="tag">حل</span></a>
+<a class="nav-link" href="final.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">خطة</span></a>
+</div><div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#m-how">إزاي تستخدمهم</a>
+<a href="#m-all">المحاضرات السبعة</a>
+<a href="#m-scope">نطاق المنهج</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. نهى (المحاضرات 1، 2، 3، 4، 6، 7، 8) وامتحانات السنوات السابقة.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content"><div class="hero" id="top"><span class="eyebrow">WATCH · READ · THEN ANSWER</span><h1>الفيديوهات والملخصات</h1><p class="lead">لكل محاضرة في المنهج فيديو واحد (7–9 دقايق) وملخص صفحة واحدة. اتفرج الأول، اقرا الملخص، وبعدين روح على أسئلة المحاضرة — الترتيب ده بيخلي الاسترجاع أسهل لأنك بتكون فاهم قبل ما تختبر نفسك.</p><div class="chips"><span class="chip"><span class="n">7</span> فيديو</span><span class="chip t"><span class="n">7</span> ملخص</span><span class="chip v">7 محاضرات</span></div><div class="pbar" data-pagebar="media"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div><section class="sec" id="m-how"><div class="sec-head"><span class="sec-num">01</span><h2>إزاي تستخدمهم</h2></div>
+<ol>
+<li><b>اتفرج على الفيديو الأول</b> (7–9 دقايق) من غير ما توقف كل شوية — الفيديو بيبني الفكرة.</li>
+<li><b>اقرا الملخص</b> بعده على طول، وهو صفحة واحدة، فبيثبّت اللي شفته.</li>
+<li><b>حل أسئلة المحاضرة</b> بعد كده: كل سؤال مفتوح والإجابة مستخبية لحد ما تختار، واللي تغلط فيه بيرجعلك في «راجع غلطاتك».</li>
+</ol>
+<div class="tip" data-label="لو الفيديو مش راضي يشتغل جوه الصفحة"><p>تحت كل فيديو وكل ملخص فيه لينك مباشر («افتح الفيديو في تاب جديد» / «افتح الملخص»). لو المتصفح مانع الـ embed أو الملف محتاج إذن من درايف، دوس على اللينك وهيفتح في تاب لوحده.</p></div><div class="sec-foot"><button class="mark" data-mark="m-how" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="m-all"><div class="sec-head"><span class="sec-num">02</span><h2>المحاضرات السبعة</h2></div><div class="mgrid"><div class="mcard"><div class="mcard-top"><span class="mcard-n">1</span><h3><a href="lecture-1.html">محاضرة 1 · مقدمة والـ Agents</a></h3></div><div class="mcard-acts"><a class="btn-acc" href="https://drive.google.com/file/d/16dNAZAAl_k5Lv96x3UYt0GdfApaznvU1/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> اتفرج على الفيديو</a><a class="btn-acc ghost" href="https://drive.google.com/file/d/1JNrbktRC-aeCuaJ1k6moprx6VqTdt7at/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> نزّل الملخص</a></div><a class="mcard-lnk" href="lecture-1.html">صفحة المحاضرة كاملة ←</a></div><div class="mcard"><div class="mcard-top"><span class="mcard-n">2</span><h3><a href="lecture-2.html">محاضرة 2 · Uninformed Search</a></h3></div><div class="mcard-acts"><a class="btn-acc" href="https://drive.google.com/file/d/1jQ2KN_m95T5njKD4qdcF34ZBVpC_r9as/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> اتفرج على الفيديو</a><a class="btn-acc ghost" href="https://drive.google.com/file/d/1A1piVVKKGkYahmp3Va6n8VDNt6Rer_cd/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> نزّل الملخص</a></div><a class="mcard-lnk" href="lecture-2.html">صفحة المحاضرة كاملة ←</a></div><div class="mcard"><div class="mcard-top"><span class="mcard-n">3</span><h3><a href="lecture-3.html">محاضرة 3 · Informed Search</a></h3></div><div class="mcard-acts"><a class="btn-acc" href="https://drive.google.com/file/d/1xO1nW80YwFEi7jMA6SottI2OntA2Oqq7/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> اتفرج على الفيديو</a><a class="btn-acc ghost" href="https://drive.google.com/file/d/1CHh6czBSpqGwTR1GeKz56LMP4xfXzNUF/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> نزّل الملخص</a></div><a class="mcard-lnk" href="lecture-3.html">صفحة المحاضرة كاملة ←</a></div><div class="mcard"><div class="mcard-top"><span class="mcard-n">4</span><h3><a href="lecture-4.html">محاضرة 4 · Adversarial Search</a></h3></div><div class="mcard-acts"><a class="btn-acc" href="https://drive.google.com/file/d/1M4AhyfNOXDaWhur8zMKdEqLUa5_wJsS8/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> اتفرج على الفيديو</a><a class="btn-acc ghost" href="https://drive.google.com/file/d/1KKt24wANkLUjdiBAjGG0xDXTTQLeZ1Vh/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> نزّل الملخص</a></div><a class="mcard-lnk" href="lecture-4.html">صفحة المحاضرة كاملة ←</a></div><div class="mcard"><div class="mcard-top"><span class="mcard-n">6</span><h3><a href="lecture-6.html">محاضرة 6 · Local Search و GA</a></h3></div><div class="mcard-acts"><a class="btn-acc" href="https://drive.google.com/file/d/1B7ZWSZRDxyuFllkjcNNjScsUUAZflQ1F/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> اتفرج على الفيديو</a><a class="btn-acc ghost" href="https://drive.google.com/file/d/1fitj1D0lDEdGutMU73vcm0FcRvQQcPMW/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> نزّل الملخص</a></div><a class="mcard-lnk" href="lecture-6.html">صفحة المحاضرة كاملة ←</a></div><div class="mcard"><div class="mcard-top"><span class="mcard-n">7</span><h3><a href="lecture-7.html">محاضرة 7 · Knowledge-Based Agents</a></h3></div><div class="mcard-acts"><a class="btn-acc" href="https://drive.google.com/file/d/1I8VZccBHws8OIBYfN13N4KUdofM6xFXF/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> اتفرج على الفيديو</a><a class="btn-acc ghost" href="https://drive.google.com/file/d/1a2wYPCh_w9DqDJFVofBQ26rCXRaPhplJ/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> نزّل الملخص</a></div><a class="mcard-lnk" href="lecture-7.html">صفحة المحاضرة كاملة ←</a></div><div class="mcard"><div class="mcard-top"><span class="mcard-n">8</span><h3><a href="lecture-8.html">محاضرة 8 · Learning Agents</a></h3></div><div class="mcard-acts"><a class="btn-acc" href="https://drive.google.com/file/d/1Qzj3aa81ZBYu3o_YDZeBOuidG390DEly/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> اتفرج على الفيديو</a><a class="btn-acc ghost" href="https://drive.google.com/file/d/160CiIn3XmjAkdKB2Wrri-wII4d21fea3/view?usp=drivesdk&authuser=yhmdy4115%40gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> نزّل الملخص</a></div><a class="mcard-lnk" href="lecture-8.html">صفحة المحاضرة كاملة ←</a></div></div><div class="sec-foot"><button class="mark" data-mark="m-all" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="m-scope"><div class="sec-head"><span class="sec-num">03</span><h2>نطاق المنهج</h2></div>
+<p>الفيديوهات والملخصات للمحاضرات <b>1، 2، 3، 4، 6، 7، 8</b> بس — ودي المحاضرات اللي في الامتحان.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المحاضرة</th><th>في المنهج؟</th><th>الفيديو</th><th>الملخص</th></tr></thead><tbody><tr><th class="txt">1 · مقدمة</th><td class="txt">أيوه</td><td class="txt">موجود</td><td class="txt">موجود</td></tr><tr><th class="txt">2 · Uninformed</th><td class="txt">أيوه</td><td class="txt">موجود</td><td class="txt">موجود</td></tr><tr><th class="txt">3 · Informed</th><td class="txt">أيوه</td><td class="txt">موجود</td><td class="txt">موجود</td></tr><tr><th class="txt">4 · Adversarial</th><td class="txt">أيوه</td><td class="txt">موجود</td><td class="txt">موجود</td></tr><tr><th class="txt">5 · CSPs</th><td class="txt">ملغية</td><td class="txt">—</td><td class="txt">—</td></tr><tr><th class="txt">6 · Local و GA</th><td class="txt">أيوه</td><td class="txt">موجود</td><td class="txt">موجود</td></tr><tr><th class="txt">7 · Logic (لحد الـ Resolution)</th><td class="txt">أيوه</td><td class="txt">موجود</td><td class="txt">موجود</td></tr><tr><th class="txt">8 · Learning</th><td class="txt">أيوه</td><td class="txt">موجود</td><td class="txt">موجود</td></tr><tr><th class="txt">9 · Decision Trees</th><td class="txt">ملغية</td><td class="txt">—</td><td class="txt">—</td></tr></tbody></table></div><p class="tbl-cap">محاضرة 5 ومحاضرة 9 ملغيتين حسب إعلان الكلية، ومش موجودين على الموقع خالص.</p><div class="sec-foot"><button class="mark" data-mark="m-scope" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><div class="foot"><p><b>المصدر:</b> الفيديوهات والملخصات السبعة من ملفات المادة على درايف.</p><div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div></div></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=9c2be183"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>
