@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 4 · Adversarial Search | مراجعة AI</title>
+<meta name="description" content="شرح محاضرة 4 من سلايدز الدكتور: تعريف اللعبة، شجرة اللعبة، minimax خطوة بخطوة، وalpha-beta pruning بقاعدة القص.">
+<link rel="stylesheet" href="assets/style.css?v=76634056">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('aifinal.v1.en');}catch(e){}var t=localStorage.getItem('aifinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('aifinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-4">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">AI</span>
+    <span class="bt"><b>مراجعة AI</b><span>ARTIFICIAL INTELLIGENCE · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (A*، resolution، KNN)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div><div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · مقدمة</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Uninformed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · Informed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link active" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · Adversarial</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 6 · Local و GA</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Logic</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 8 · Learning</span><span class="tag">15 MCQ</span></a>
+</div><div class="nav-group"><p class="gl">المراجعة</p>
+<a class="nav-link" href="review.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">بنك الأسئلة</span><span class="tag">105</span></a>
+<a class="nav-link" href="essays.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">المقالية محلولة</span><span class="tag">6</span></a>
+<a class="nav-link" href="past-papers.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">امتحانات سابقة</span><span class="tag">حل</span></a>
+<a class="nav-link" href="final.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">خطة</span></a>
+</div><div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l4-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l4-game">اللعبة اللي بنبحث فيها</a>
+<a href="#l4-form">صياغة اللعبة كمشكلة بحث</a>
+<a href="#l4-minimax">Minimax: القاعدة والتنفيذ</a>
+<a href="#l4-worked">مثال محلول: الشجرة 3 9 0 7 2 6</a>
+<a href="#l4-cost">تكلفة Minimax</a>
+<a href="#l4-ab">Alpha-Beta Pruning</a>
+<a href="#l4-abwork">مثال Alpha-Beta محلول</a>
+<a href="#l4-recap">ملخص المحاضرة</a>
+<a href="#l4-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. نهى (المحاضرات 1، 2، 3، 4، 6، 7، 8) وامتحانات السنوات السابقة.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content"><div class="hero" id="top"><span class="eyebrow">ADVERSARIAL SEARCH</span><h1>Adversarial Search</h1><p class="lead">لما الخصم بيحاول يخرب عليك: شجرة اللعبة، والـ <span class="en">minimax</span> اللي بيصعّد القيم من الأوراق للجذر، والـ <span class="en">alpha-beta</span> اللي بيقصّ الفروع اللي مش هتغيّر القرار.</p><div class="chips"><span class="chip">minimax</span><span class="chip t">α ≥ β</span><span class="chip v">15 MCQ</span></div><div class="pbar" data-pagebar="lecture-4"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div><section class="sec" id="l4-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2></div>
+<p>المحاضرة دي بتيجي في الورقة <b>سؤال مقالي كامل</b>: شجرة لعبة، تطلب منك تحسب minimax وتحدد حركة MAX، وبعدين تشطب اللي alpha-beta بيقصّه. وفيها كمان أسئلة اختيار على التعريفات.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>اللي بيتسأل</th><th>شكله في الورقة</th></tr></thead><tbody><tr><th class="txt">Minimax</th><td class="txt">«Label each node with its minimax value» + «determine which move MAX selects»</td></tr><tr><th class="txt">Alpha-Beta</th><td class="txt">«Cross out each node that would be pruned»</td></tr><tr><th class="txt">تعريفات</th><td class="txt">zero-sum · perfect information · α و β · شرط القص</td></tr><tr><th class="txt">التعقيد</th><td class="txt">«Minimax is just like …» → exhaustive DFS · O(b^m)</td></tr></tbody></table></div><div class="tip" data-label="الترتيب اللي بتحل بيه أي سؤال شجرة"><p>1) ابدأ من الأوراق واطلع مستوى مستوى. 2) في مستوى MIN خد <b>الأصغر</b>، وفي MAX خد <b>الأكبر</b>. 3) سجّل القيمة جنب كل عقدة. 4) بعد ما تخلص minimax، ارجع من الشمال لليمين لـ alpha-beta واشطب اللي مش هيفرق.</p></div><div class="sec-foot"><button class="mark" data-mark="l4-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-game"><div class="sec-head"><span class="sec-num">02</span><h2>اللعبة اللي بنبحث فيها</h2></div>
+<p>الـ adversarial search = بحث في بيئة <b>تنافسية</b>. الألعاب أفضل مثال لأن:</p>
+<ul>
+<li>الحالات سهلة التمثيل، على عكس مشاكل الدنيا الحقيقية.</li>
+<li>عدد أفعال الـ agent محدود.</li>
+<li>نتايج الأفعال محددة بقواعد دقيقة.</li>
+<li>وعادة صعب حلها.</li>
+</ul>
+<p>الحالة الخاصة اللي الكورس بيتعامل معاها اسمها: <b>Two-Player Sequential Zero-Sum Complete-Information Games</b>، وكل كلمة ليها معنى:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><th class="txt"><span class="en">Two-Player</span></th><td class="txt">لاعبين بس</td></tr><tr><th class="txt"><span class="en">Sequential</span></th><td class="txt">بيلعبوا بالتناوب (مش في نفس اللحظة)</td></tr><tr><th class="txt"><span class="en">Zero-sum</span></th><td class="txt">قيم المكسب للاعبين متساوية في المقدار ومتعاكسة في الإشارة — اللي يكسبه واحد يخسره التاني</td></tr><tr><th class="txt"><span class="en">Perfect / Complete information</span></th><td class="txt">كل لاعب شايف كل الأفعال اللي التاني عملها</td></tr></tbody></table></div><p class="tbl-cap">أي سؤال «الـ zero-sum معناها إيه؟» إجابته السطر التالت بالحرف.</p><div class="sec-foot"><button class="mark" data-mark="l4-game" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-form"><div class="sec-head"><span class="sec-num">03</span><h2>صياغة اللعبة كمشكلة بحث</h2></div>
+<p>بنحوّل اللعبة لمشكلة بحث بشجرة:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>العنصر</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><span class="en">S0</span></th><td class="txt">الحالة الابتدائية</td></tr><tr><th class="txt"><span class="en">Player(s)</span></th><td class="txt">مين اللي عليه الدور في الحالة s</td></tr><tr><th class="txt"><span class="en">Actions(s)</span></th><td class="txt">الأفعال المسموحة في الحالة s</td></tr><tr><th class="txt"><span class="en">Result(s, a)</span></th><td class="txt">الـ transition model: نتيجة الفعل a في الحالة s</td></tr><tr><th class="txt"><span class="en">TerminalTest(s)</span></th><td class="txt">true لو اللعبة خلصت في s، و false غير كده</td></tr><tr><th class="txt"><span class="en">Utility(s, p)</span></th><td class="txt">القيمة الرقمية النهائية للاعب p في حالة النهاية s</td></tr></tbody></table></div>
+<p>و<b>شجرة اللعبة</b> هي شجرة العُقد فيها حالات اللعبة والفروع فيها الحركات. سؤال السلايد «إزاي نحسب utility للحالات اللي مش نهائية؟» إجابته هي الـ minimax نفسه: بنرفع القيم من الأوراق لفوق.</p><div class="sec-foot"><button class="mark" data-mark="l4-form" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-minimax"><div class="sec-head"><span class="sec-num">04</span><h2>Minimax: القاعدة والتنفيذ</h2></div>
+<p>خطوات الخوارزمية زي ما السلايد بيقولها:</p>
+<ol>
+<li>ابنِ شجرة اللعبة الكاملة.</li>
+<li>قيّم الأوراق بدالة التقييم (evaluation function).</li>
+<li>اصعد القيم من الأوراق للجذر حسب نوع اللاعب: <b>MAX</b> بياخد أكبر قيمة، و<b>MIN</b> بياخد أصغر قيمة.</li>
+<li>عند الجذر، اختار الحركة اللي بتدي أكبر قيمة.</li>
+</ol>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المستوى</th><th>القاعدة</th><th>المنطق</th></tr></thead><tbody><tr><th class="txt">MAX (أنت)</th><td class="txt">خد الأكبر</td><td class="txt">أنت بتختار أفضل حركة لنفسك</td></tr><tr><th class="txt">MIN (الخصم)</th><td class="txt">خد الأصغر</td><td class="txt">الخصم هيختار أسوأ حركة عليك</td></tr></tbody></table></div><div class="warn" data-label="الفخ الأشهر"><p>الناس بتحسب min و max بالعكس لما المستويات كتير. الحل: اكتب فوق كل مستوى «MAX» أو «MIN» بالقلم قبل ما تحسب أي رقم، وابدأ من تحت لفوق.</p></div><div class="sec-foot"><button class="mark" data-mark="l4-minimax" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-worked"><div class="sec-head"><span class="sec-num">05</span><h2>مثال محلول: الشجرة 3 9 0 7 2 6</h2></div>
+<p>ده مثال السلايد: ست أوراق بقيم 3 · 9 · 0 · 7 · 2 · 6، وفوقيهم مستوى MAX وفوقيه MIN وفوقيهم الجذر MAX.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المستوى</th><th>الحساب</th><th>النتيجة</th></tr></thead><tbody><tr><th class="txt">MAX (تحت)</th><td class="txt">max(3,9,0) و max(7,2,6)</td><td class="txt">9 و 6</td></tr><tr><th class="txt">MIN (فوق)</th><td class="txt">min(9,6)</td><td class="txt">6</td></tr><tr><th class="txt">الجذر MAX</th><td class="txt">القيمة الوحيدة</td><td class="txt">6</td></tr></tbody></table></div><p class="tbl-cap">السلايد بيحلها بنفس الترتيب. اتبع رسمة الورقة في التجميع — القاعدة ما بتتغيرش.</p><div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span><p>«MAX nodes take the maximum of their children, MIN nodes take the minimum, and the root value is the value of the best move for MAX.» وبعدين جدول بالقيم جنب كل عقدة.</p></div><div class="sec-foot"><button class="mark" data-mark="l4-worked" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-cost"><div class="sec-head"><span class="sec-num">06</span><h2>تكلفة Minimax</h2></div>
+<p>Minimax كفاءته زي <b>DFS exhaustive</b>: بيلف على الشجرة كلها.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المقياس</th><th>القيمة</th></tr></thead><tbody><tr><th class="txt">Time</th><td class="txt">O(b<sup>m</sup>)</td></tr><tr><th class="txt">Space</th><td class="txt">O(b·m)</td></tr></tbody></table></div>
+<p>والسلايد بيحط المثال اللي بيوضح المشكلة: الشطرنج <b>b = 35</b> و <b>m = 100</b>. الحل الكامل مستحيل عمليًا. فالسؤال اللي بيوصلنا للمحاضرة الباقية: <b>هل لازم نفحص الشجرة كلها؟</b> لأ — وده الـ alpha-beta.</p><div class="sec-foot"><button class="mark" data-mark="l4-cost" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-ab"><div class="sec-head"><span class="sec-num">07</span><h2>Alpha-Beta Pruning</h2></div>
+<p><b>الفكرة:</b> نقلّل عدد العُقد اللي minimax بيفحصها. النتيجة النهائية <b>نفسها بالظبط</b>، بس من غير ما نفحص فروع مش ممكن تغيّر القرار.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الرمز</th><th>بيرتبط بمين</th><th>معناه</th><th>بيتحدث إمتى</th></tr></thead><tbody><tr><th class="txt"><b>α</b></th><td class="txt">MAX</td><td class="txt">أفضل قيمة لـ MAX اتلاقت لحد دلوقتي</td><td class="txt">عند عُقد MAX بس · <b>عمرها ما تقل</b></td></tr><tr><th class="txt"><b>β</b></th><td class="txt">MIN</td><td class="txt">أفضل قيمة لـ MIN اتلاقت لحد دلوقتي</td><td class="txt">عند عُقد MIN بس · <b>عمرها ما تزيد</b></td></tr></tbody></table></div>
+<h3>خطوات السلايد</h3>
+<ol>
+<li>ابدأ بـ <b>α = −∞</b> و <b>β = +∞</b> (أسوأ الحالات).</li>
+<li>مرّر α و β للابن، وحدّثهم حسب المستوى (MAX بيحدّث α، MIN بيحدّث β).</li>
+<li><b>اشطب</b> لما يتحقق الشرط: <b>α ≥ β</b>.</li>
+</ol>
+<div class="warn" data-label="الشرط بالحرف"><p>شرط القص هو <b>α ≥ β</b>. معناها: عندك بالفعل خيار مضمون أحسن من أي حاجة هتلاقيها في الفرع ده، فمفيش فايدة تكمّل فيه.</p></div><div class="sec-foot"><button class="mark" data-mark="l4-ab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-abwork"><div class="sec-head"><span class="sec-num">08</span><h2>مثال Alpha-Beta محلول</h2></div>
+<p>شجرة صغيرة: الجذر MAX، وتحته عُقدتين MIN، وتحت كل واحدة عُقدتين MAX، وتحت كل واحدة ورقتين.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>العقدة</th><th>أوراقها</th><th>قيمتها</th><th>اللي حصل</th></tr></thead><tbody><tr><th class="txt">MIN (شمال) ← MAX1</th><td class="txt">3 · 5</td><td class="txt">5</td><td class="txt">α عند الجذر = 5</td></tr><tr><th class="txt">MIN (شمال) ← MAX2</th><td class="txt">2 · 9</td><td class="txt">9</td><td class="txt">β = 9 (أكبر من α فمفيش قص)</td></tr><tr><th class="txt">MIN (شمال)</th><td class="txt">—</td><td class="txt"><b>min(5, 9) = 5</b></td><td class="txt">الجذر بقى α = 5</td></tr><tr><th class="txt">MIN (يمين) ← MAX3</th><td class="txt">8 · 1</td><td class="txt">8</td><td class="txt">β = 8 (أكبر من α، كمّل)</td></tr><tr><th class="txt">MIN (يمين) ← MAX4</th><td class="txt">4 · (6)</td><td class="txt"><b>4</b></td><td class="txt">أول ورقة 4 → β = 4 ≤ α = 5 → <b>اشطب الورقة 6</b></td></tr><tr><th class="txt">MIN (يمين)</th><td class="txt">—</td><td class="txt">4</td><td class="txt">4 أصغر من α، فمش هتغيّر قرار الجذر</td></tr><tr><th class="txt">الجذر MAX</th><td class="txt">—</td><td class="txt"><b>max(5, 4) = 5</b></td><td class="txt">القرار: الحركة الشمال</td></tr></tbody></table></div><p class="tbl-cap">اللي اتشطب: ورقة واحدة (6). ولاحظ إن القرار ما اتغيرش: نفس نتيجة minimax الكامل.</p><div class="paper"><span class="lbl">✎ إزاي تكتبها في الورقة</span><p>اكتب α و β جنب كل عقدة وأنت نازل، وحط علامة ✗ على الفروع اللي اتشطبت، وجملة واحدة: «pruned because α ≥ β».</p></div><div class="sec-foot"><button class="mark" data-mark="l4-abwork" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-recap"><div class="sec-head"><span class="sec-num">09</span><h2>ملخص المحاضرة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>السؤال</th><th>الإجابة</th></tr></thead><tbody><tr><th class="txt">إيه نوع اللعبة اللي بندرسها؟</th><td class="txt">two-player · sequential · zero-sum · perfect information</td></tr><tr><th class="txt">Minimax بيعمل إيه؟</th><td class="txt">بيرفع القيم من الأوراق: MAX ياخد الأكبر، MIN ياخد الأصغر</td></tr><tr><th class="txt">تكلفته؟</th><td class="txt">زي DFS: O(b^m) وقت و O(b·m) ذاكرة</td></tr><tr><th class="txt">Alpha-beta بيعمل إيه؟</th><td class="txt">بيشطب الفروع اللي مش هتغيّر القرار — نفس النتيجة بوقت أقل</td></tr><tr><th class="txt">شرط القص؟</th><td class="txt">α ≥ β</td></tr><tr><th class="txt">α و β؟</th><td class="txt">α أفضل قيمة لـ MAX (بتزيد)، β أفضل قيمة لـ MIN (بتقل)</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l4-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l4-qa"><div class="sec-head"><span class="sec-num">10</span><h2>أسئلة الامتحان بإجاباتها</h2></div><p class="mini">15 سؤال على التعريفات والقواعد. سؤال الشجرة المقالي محلول كامل في صفحة «الأسئلة المقالية».</p><details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Which of the following describes a two-player zero-sum game?</span><span class="ask" dir="rtl"><b>المقصود:</b> الـ zero-sum هو الجزء المهم في التعريف.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Both players can win at the same time</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The utility values of the two players are equal in absolute value and opposite in sign</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The players move at the same time</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The game has no terminal states</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ <b>zero-sum</b>: قيم المكسب متساوية في المقدار ومتعاكسة في الإشارة — مكسب لاعب = خسارة التاني.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">In a minimax tree, a MIN node takes:</span><span class="ask" dir="rtl"><b>المقصود:</b> قاعدة MIN.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The maximum value of its children</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The minimum value of its children</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The average of its children</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The value of its leftmost child</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>MIN بيمثل الخصم، فبيختار <b>أصغر</b> قيمة. MAX بياخد الأكبر.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">The time complexity of minimax search is:</span><span class="ask" dir="rtl"><b>المقصود:</b> Minimax بيلف على الشجرة كلها زي إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">O(b·m)</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">O(b<sup>m</sup>)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">O(b<sup>d/2</sup>)</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">O(m²)</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>زي <b>exhaustive DFS</b>: الوقت <b>O(b<sup>m</sup>)</b> والذاكرة O(b·m). وللشطرنج (b=35، m=100) الحل الكامل مستحيل.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Alpha-beta pruning, when applied to a standard minimax tree, returns:</span><span class="ask" dir="rtl"><b>المقصود:</b> إيه الفرق في النتيجة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A different move than minimax</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The same move as minimax</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A better move than minimax</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A random move</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بترجع <b>نفس الحركة</b> بالظبط؛ الفرق إنها بتشطب فروع مش ممكن تأثر على القرار.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">The value alpha is associated with:</span><span class="ask" dir="rtl"><b>المقصود:</b> مين اللي بيحدّث α؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">MIN nodes and can never increase</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">MAX nodes and can never decrease</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">MIN nodes and can never decrease</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">MAX nodes and can never increase</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>α</b> = أفضل قيمة لـ MAX اتلاقت لحد دلوقتي، <b>وعمرها ما تقل</b>، وبتتحدث عند عُقد MAX بس.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">The value beta is associated with:</span><span class="ask" dir="rtl"><b>المقصود:</b> مين اللي بيحدّث β؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">MAX nodes and can never decrease</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">MIN nodes and can never increase</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">MIN nodes and can never decrease</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">MAX nodes and can never increase</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>β</b> = أفضل قيمة لـ MIN، <b>وعمرها ما تزيد</b>، وبتتحدث عند عُقد MIN بس.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">Alpha-beta pruning is applied when:</span><span class="ask" dir="rtl"><b>المقصود:</b> ده شرط القص بالحرف.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">α &lt; β</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">α ≥ β</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">α = 0</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">β = ∞</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الشرط <b>α ≥ β</b>: لقيت خيار مضمون أحسن من أي حاجة في الفرع ده، فمفيش فايدة تكمّل.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">Alpha-beta pruning starts with:</span><span class="ask" dir="rtl"><b>المقصود:</b> القيم الابتدائية.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">α = 0, β = 1</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">α = −∞, β = +∞</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">α = +∞, β = −∞</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">α = 1, β = 0</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>α = −∞</b> و <b>β = +∞</b> كأسوأ الحالات، وبعدين القيم بتتحسن وأنت نازل.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">In the game formulation, Utility(s, p) is:</span><span class="ask" dir="rtl"><b>المقصود:</b> ده تعريف Utility في السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The set of legal moves in state s</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The final numeric value for player p in terminal state s</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Which player has the move in s</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Whether the game is over at s</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Utility(s,p)</b> = القيمة الرقمية النهائية للاعب p في حالة النهاية s. اللي بيقول «اللعبة خلصت ولا لأ» هو <b>TerminalTest</b>.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">A game in which each player can fully observe the actions taken by the other is called:</span><span class="ask" dir="rtl"><b>المقصود:</b> جزء من تعريف اللعبة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Zero-sum</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Perfect (complete) information</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Sequential</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Deterministic</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Perfect information</b>: كل لاعب شايف كل الأفعال اللي حصلت. مش معناها إنه شايف نية التاني.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">In the minimax example with leaves 3, 9, 0, 7, 2, 6 grouped as (3,9,0) and (7,2,6), the root value is:</span><span class="ask" dir="rtl"><b>المقصود:</b> احسب من تحت لفوق.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">3</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">6</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">9</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">0</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>MAX تحت: max(3,9,0)=9 و max(7,2,6)=6. MIN فوق: min(9,6)=<b>6</b>. الجذر = 6.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Which statement about pruning is correct?</span><span class="ask" dir="rtl"><b>المقصود:</b> ليه بنشطب أصلاً؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Pruning changes the value computed at the root</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Pruning removes branches that cannot influence the final decision</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Pruning removes the deepest leaves only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Pruning is only valid for MIN nodes</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بنشطب الفروع اللي <b>مش ممكن تأثر</b> على القرار النهائي، فالقيمة عند الجذر تفضل زي ما هي.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">The terminal test in a game formulation answers:</span><span class="ask" dir="rtl"><b>المقصود:</b> إيه الفرق بين TerminalTest و Utility؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">What is the value of the state</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Is the game over in this state</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Which player moves next</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">How many moves are left</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>TerminalTest(s)</b> بيرجع true لو اللعبة خلصت. القيمة نفسها بتيجي من <b>Utility(s,p)</b>.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">Minimax search is described in the lecture as being like:</span><span class="ask" dir="rtl"><b>المقصود:</b> المقارنة اللي في السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Breadth-first search</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Exhaustive depth-first search</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Uniform-cost search</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Greedy best-first search</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>زي <b>exhaustive DFS</b>: بيلف على الشجرة كلها، والذاكرة O(b·m) زي DFS.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">For chess with b = 35 and m = 100, the lecture concludes that:</span><span class="ask" dir="rtl"><b>المقصود:</b> ليه محتاجين alpha-beta؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Minimax is fast enough</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The exact solution is completely infeasible</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Breadth-first search solves it</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Pruning is unnecessary</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: «Exact solution is completely infeasible» — عشان كده بنشطب بـ alpha-beta.</p></div></details><div class="sec-foot"><button class="mark" data-mark="l4-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><div class="foot"><p><b>المصدر:</b> سلايدز الدكتور للمحاضرة (محاضرة 4 · Adversarial Search) · 15 سؤال اختيار من متعدد بإجاباتهم.</p><div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div></div></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=3d4dbbf1"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

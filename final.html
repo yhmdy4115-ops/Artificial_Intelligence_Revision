@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>مراجعة الفاينل | مراجعة AI</title>
+<meta name="description" content="شكل الورقة، ورقة المعادلات، الأخطاء المتكررة، وخطة مراجعة الليلة.">
+<link rel="stylesheet" href="assets/style.css?v=76634056">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('aifinal.v1.en');}catch(e){}var t=localStorage.getItem('aifinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('aifinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="final">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">AI</span>
+    <span class="bt"><b>مراجعة AI</b><span>ARTIFICIAL INTELLIGENCE · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (A*، resolution، KNN)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div><div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · مقدمة</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Uninformed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · Informed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · Adversarial</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 6 · Local و GA</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Logic</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 8 · Learning</span><span class="tag">15 MCQ</span></a>
+</div><div class="nav-group"><p class="gl">المراجعة</p>
+<a class="nav-link" href="review.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">بنك الأسئلة</span><span class="tag">105</span></a>
+<a class="nav-link" href="essays.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">المقالية محلولة</span><span class="tag">6</span></a>
+<a class="nav-link" href="past-papers.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">امتحانات سابقة</span><span class="tag">حل</span></a>
+<a class="nav-link active" href="final.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">خطة</span></a>
+</div><div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#f-map">شكل الورقة</a>
+<a href="#f-sheet">ورقة المعادلات</a>
+<a href="#f-traps">الأخطاء</a>
+<a href="#f-plan">خطة الليلة</a>
+<a href="#f-one">كل محاضرة في سطر</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. نهى (المحاضرات 1، 2، 3، 4، 6، 7، 8) وامتحانات السنوات السابقة.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content"><div class="hero" id="top"><span class="eyebrow">FINAL REVISION</span><h1>مراجعة الفاينل</h1><p class="lead">الصفحة اللي تفتحها آخر حاجة: شكل الورقة، ورقة معادلات كاملة، عشرة أخطاء بتضيع درجات، وخطة الليلة ساعة وربع.</p><div class="chips"><span class="chip"><span class="n">35</span> درجة مقالي</span><span class="chip t"><span class="n">25</span> MCQ</span><span class="chip v"><span class="n">10</span> أخطاء</span></div><div class="pbar" data-pagebar="final"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div><section class="sec" id="f-map"><div class="sec-head"><span class="sec-num">01</span><h2>شكل الورقة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>البند</th><th>التفاصيل</th></tr></thead><tbody><tr><th class="txt">الدرجة الكلية</th><td class="txt">60 درجة (زي فاينل 2024)</td></tr><tr><th class="txt">المقالي</th><td class="txt">35 درجة · تلات أسئلة</td></tr><tr><th class="txt">Q1</th><td class="txt">Minimax + Alpha-Beta · 10 درجات · محاضرة 4</td></tr><tr><th class="txt">Q2</th><td class="txt">CNF + Resolution · 10 درجات · محاضرة 7</td></tr><tr><th class="txt">Q3</th><td class="txt">Confusion Matrix + KNN · 15 درجة · محاضرة 8</td></tr><tr><th class="txt">الاختيار من متعدد</th><td class="txt">25 درجة · 25 سؤال من كل المحاضرات</td></tr></tbody></table></div><p class="tbl-cap">الأرقام من ورقة الفاينل نفسها. الشكل ممكن يتغير، لكن الأنواع دي هي اللي بتتكرر.</p><div class="sec-foot"><button class="mark" data-mark="f-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="f-sheet"><div class="sec-head"><span class="sec-num">02</span><h2>ورقة المعادلات</h2></div>
+<p>لو مش فاضل غير نص ساعة، دي الحاجة اللي تراجعها.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الحاجة</th><th>الصيغة / القاعدة</th></tr></thead><tbody><tr><th class="txt">PEAS</th><td class="txt">Performance · Environment · Actuators · Sensors</td></tr><tr><th class="txt">أنواع البيئة</th><td class="txt">observable · deterministic · episodic · static · discrete · single/multi · known</td></tr><tr><th class="txt">BFS / DFS</th><td class="txt">FIFO / LIFO · BFS: كامل + أمثل بتكلفة 1 · DFS: مش كامل ومش أمثل</td></tr><tr><th class="txt">IDS</th><td class="txt">كامل وأمثل · وقت O(b<sup>d</sup>) · ذاكرة O(b·d)</td></tr><tr><th class="txt">UCS</th><td class="txt">بيرتب بـ g(n) · أمثل</td></tr><tr><th class="txt">Greedy</th><td class="txt">f = h · مش كامل ومش أمثل</td></tr><tr><th class="txt">A*</th><td class="txt">f = g + h · كامل وأمثل لو h admissible · بيقف عند سحب الهدف</td></tr><tr><th class="txt">Admissible</th><td class="txt">h(n) ≤ h*(n)</td></tr><tr><th class="txt">Consistent</th><td class="txt">h(n) ≤ c(n,a,n') + h(n')</td></tr><tr><th class="txt">Minimax</th><td class="txt">MAX ياخد الأكبر · MIN ياخد الأصغر · O(b<sup>m</sup>)</td></tr><tr><th class="txt">Alpha-Beta</th><td class="txt">α لـ MAX (بتزيد) · β لـ MIN (بتقل) · اقصّ لما α ≥ β</td></tr><tr><th class="txt">Hill climbing</th><td class="txt">اتحرك لأفضل جار · بيتعلّق في local max و plateau</td></tr><tr><th class="txt">GA</th><td class="txt">selection (roulette) · crossover · mutation · elitism</td></tr><tr><th class="txt">KNN</th><td class="txt">K أقرب بالمسافة الإقليدية · الأغلبية · K فردي</td></tr><tr><th class="txt">Precision</th><td class="txt">TP / (TP + FP)</td></tr><tr><th class="txt">Recall</th><td class="txt">TP / (TP + FN)</td></tr><tr><th class="txt">F1</th><td class="txt">2PR / (P + R)</td></tr><tr><th class="txt">Accuracy</th><td class="txt">(TP + TN) / Total</td></tr><tr><th class="txt">Resolution</th><td class="txt">KB ⊨ α لو (KB ∧ ¬α) غير قابلة للإشباع · بنوصل لـ □</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="f-sheet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="f-traps"><div class="sec-head"><span class="sec-num">03</span><h2>الأخطاء اللي بتضيع درجات</h2></div>
+<ol>
+<li><b>PEAS:</b> الفرشة والدراع = <b>Actuators</b> مش Environment. والـ Performance هي معيار النجاح مش الفعل.</li>
+<li><b>أنواع البيئة:</b> «الشطرنج بالساعة» = <b>semi-dynamic</b>، مش dynamic.</li>
+<li><b>BFS أمثل؟</b> بس لو التكلفة = 1 لكل خطوة. غير كده لأ.</li>
+<li><b>A*:</b> بيقف لما <b>يسحب</b> الهدف. ولو الـ h بتقدّر أعلى من الحقيقة، مش مضمون يكون أمثل.</li>
+<li><b>Alpha-Beta:</b> شرط القص <b>α ≥ β</b>. والـ α بتتحدث عند MAX بس.</li>
+<li><b>GA:</b> Roulette wheel = <b>selection</b>. Mutation ≠ crossover.</li>
+<li><b>Confusion matrix:</b> اكتب TP و TN و FP و FN في مكانهم الأول. لو اتلغبطوا، كل المقاييس غلط.</li>
+<li><b>KNN:</b> رتّب المسافات تصاعديًا، وخد الـ K الأقرب بس، وعدّ الفئات.</li>
+<li><b>Resolution:</b> لازم تضيف <b>¬Q</b> الأول، وتنتهي بـ <b>□</b> وتكتب الاستنتاج.</li>
+<li><b>CNF:</b> الجملة (R ∨ U) ⇒ Q بتطلع <b>جملتين</b>: (¬R ∨ Q) و (¬U ∨ Q).</li>
+</ol><div class="sec-foot"><button class="mark" data-mark="f-traps" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="f-plan"><div class="sec-head"><span class="sec-num">04</span><h2>خطة الليلة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>الوقت</th><th>تعمل إيه</th></tr></thead><tbody><tr><th class="txt">45 دقيقة</th><td class="txt">الجدولين: PEAS + أنواع البيئة (محاضرة 1)، وجدول خصائص البحث (محاضرة 2). اكتبهم من الذاكرة.</td></tr><tr><th class="txt">60 دقيقة</th><td class="txt">المسائل التلاتة المقالية بإيدك: minimax/alpha-beta، CNF/resolution، confusion matrix + KNN. بعدين قارن بالحل.</td></tr><tr><th class="txt">30 دقيقة</th><td class="txt">بنك الأسئلة: 105 سؤال. علّم على اللي غلطت فيه بس.</td></tr><tr><th class="txt">20 دقيقة</th><td class="txt">ورقة المعادلات اللي فوق + الأخطاء العشرة.</td></tr><tr><th class="txt">10 دقايق</th><td class="txt">ورقة فاينل 2024: اقرا الأسئلة بس، وتأكد إنك عارف تبدأ كل واحد فين.</td></tr></tbody></table></div><p class="tbl-cap">لو الوقت ضيق: المسائل التلاتة المقالية أولوية أولى، لأنهم 35 درجة من 60.</p><div class="sec-foot"><button class="mark" data-mark="f-plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="f-one"><div class="sec-head"><span class="sec-num">05</span><h2>كل محاضرة في سطر</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>المحاضرة</th><th>الخلاصة</th></tr></thead><tbody><tr><th class="txt">1 · مقدمة و Agents</th><td class="txt">PEAS أربع حاجات، وسبع تقسيمات للبيئة — دول أهم جدولين في المادة</td></tr><tr><th class="txt">2 · Uninformed</th><td class="txt">كل خوارزمية = ترتيب توسيع مختلف، ومنه تطلع الخصائص</td></tr><tr><th class="txt">3 · Informed</th><td class="txt">h بتقدّر الباقي · Greedy = h · A* = g + h · والـ admissible شرط الأمثلية</td></tr><tr><th class="txt">4 · Adversarial</th><td class="txt">minimax بيرفع القيم (MAX أكبر / MIN أصغر) · alpha-beta بيشطب لما α ≥ β</td></tr><tr><th class="txt">6 · Local و GA</th><td class="txt">hill climbing بيطلع لأفضل جار وبيتعلّق · GA = selection + crossover + mutation</td></tr><tr><th class="txt">7 · Knowledge-Based</th><td class="txt">TELL/ASK/Inference · CNF بأربع خطوات · resolution بالتناقض لحد □</td></tr><tr><th class="txt">8 · Learning</th><td class="txt">supervised/unsupervised/reinforcement · KNN بالأغلبية · P و R و F1 بالمعادلات</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="f-one" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><div class="foot"><p><b>المصدر:</b> ورقة فاينل Fall 2024 · سلايدز المحاضرات 1، 2، 3، 4، 6، 7، 8.</p><div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div></div></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=3d4dbbf1"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

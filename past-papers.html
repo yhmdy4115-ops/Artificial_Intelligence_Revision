@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>امتحانات سابقة | مراجعة AI</title>
+<meta name="description" content="فاينل Fall 2024 بإجاباته النموذجية، ميدتيرم Fall 2024، وشيتات المادة.">
+<link rel="stylesheet" href="assets/style.css?v=76634056">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('aifinal.v1.en');}catch(e){}var t=localStorage.getItem('aifinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('aifinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="past-papers">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">AI</span>
+    <span class="bt"><b>مراجعة AI</b><span>ARTIFICIAL INTELLIGENCE · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (A*، resolution، KNN)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div><div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · مقدمة</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Uninformed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · Informed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · Adversarial</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 6 · Local و GA</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Logic</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 8 · Learning</span><span class="tag">15 MCQ</span></a>
+</div><div class="nav-group"><p class="gl">المراجعة</p>
+<a class="nav-link" href="review.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">بنك الأسئلة</span><span class="tag">105</span></a>
+<a class="nav-link" href="essays.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">المقالية محلولة</span><span class="tag">6</span></a>
+<a class="nav-link active" href="past-papers.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">امتحانات سابقة</span><span class="tag">حل</span></a>
+<a class="nav-link" href="final.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">خطة</span></a>
+</div><div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#p-final">فاينل Fall 2024</a>
+<a href="#p-mid">ميدتيرم Fall 2024</a>
+<a href="#p-sheets">الشيتات</a>
+<a href="#p-how">إزاي تستفيد</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. نهى (المحاضرات 1، 2، 3، 4، 6، 7، 8) وامتحانات السنوات السابقة.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content"><div class="hero" id="top"><span class="eyebrow">PAST PAPERS · WITH ANSWERS</span><h1>امتحانات سابقة</h1><p class="lead">ورقة فاينل Fall 2024 كاملة بإجاباتها النموذجية، وميدتيرم Fall 2024 بإجاباته، وشيتات المادة التلاتة. الورق هو أقرب حاجة لشكل الامتحان.</p><div class="chips"><span class="chip"><span class="n">1</span> ورقة فاينل</span><span class="chip t"><span class="n">25</span> MCQ بإجاباتها</span><span class="chip v"><span class="n">3</span> شيتات</span></div><div class="pbar" data-pagebar="past"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div><section class="sec" id="p-final"><div class="sec-head"><span class="sec-num">01</span><h2>فاينل Fall 2024 · 60 درجة</h2></div>
+<p>دي ورقة الفاينل الوحيدة اللي في درايف المادة، ومعاها <b>الإجابة النموذجية</b> من نفس الملف. الأربع أسئلة:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>السؤال</th><th>الموضوع</th><th>الدرجة</th><th>فين الحل</th></tr></thead><tbody><tr><th class="txt">Q1</th><td class="txt">Minimax + Alpha-Beta على شجرة لعبة</td><td class="txt">10</td><td class="txt"><a href="essays.html#e1">المسألة 1</a></td></tr><tr><th class="txt">Q2</th><td class="txt">CNF + Resolution</td><td class="txt">10</td><td class="txt"><a href="essays.html#e2">المسألة 2</a></td></tr><tr><th class="txt">Q3</th><td class="txt">Confusion Matrix + KNN</td><td class="txt">15</td><td class="txt"><a href="essays.html#e3">المسألة 3</a></td></tr><tr><th class="txt">Q4</th><td class="txt">25 سؤال اختيار من متعدد</td><td class="txt">25</td><td class="txt">الجدول اللي تحت</td></tr></tbody></table></div><p class="tbl-cap">التلات أسئلة المقالية محلولين بالكامل في صفحة الأسئلة المقالية بأرقام الورقة نفسها.</p>
+<h3>Q4 · الاختيار من متعدد (25 سؤال) بإجاباتها</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>#</th><th>السؤال</th><th>الإجابة</th><th>ليه</th></tr></thead><tbody><tr><th class="txt">1</th><td class="txt">In a robot designed to clean your house, which component of PEAS represents the cleaning brushes?</td><td class="txt"><b>c) Actuators</b></td><td class="txt">الفرشة أداة تنفيذ الفعل</td></tr><tr><th class="txt">2</th><td class="txt">An autonomous taxi driver environment is a ………… environment.</td><td class="txt"><b>c) Stochastic</b></td><td class="txt">نتايج الأفعال مش مضمونة</td></tr><tr><th class="txt">3</th><td class="txt">If the next state is completely determined by the current state and the action, it is ……</td><td class="txt"><b>b) deterministic</b></td><td class="txt">تعريف deterministic</td></tr><tr><th class="txt">4</th><td class="txt">A* search combines …………</td><td class="txt"><b>d) uniform-cost and greedy</b></td><td class="txt">f = g + h</td></tr><tr><th class="txt">5</th><td class="txt">In genetic algorithms, Roulette Wheel is used to perform the …… operation.</td><td class="txt"><b>b) selection</b></td><td class="txt">اختيار الآباء باللياقة</td></tr><tr><th class="txt">6</th><td class="txt">…… introduces random changes in an individual's genetic material.</td><td class="txt"><b>a) Mutation</b></td><td class="txt">قلب جين عشوائي</td></tr><tr><th class="txt">7</th><td class="txt">…… combines genetic material from two parents to create offspring.</td><td class="txt"><b>b) Cross-over</b></td><td class="txt">خلط أجزاء حلّين</td></tr><tr><th class="txt">8</th><td class="txt">State 1 in the figure is ……</td><td class="txt"><b>b) global maximum</b></td><td class="txt">أعلى قمة في الرسم</td></tr><tr><th class="txt">9</th><td class="txt">State 2 in the figure is ……</td><td class="txt"><b>a) Local maximum</b></td><td class="txt">أعلى من جيرانها وأقل من العامة</td></tr><tr><th class="txt">10</th><td class="txt">State 3 in the figure is ……</td><td class="txt"><b>c) Plateau</b></td><td class="txt">منطقة مستوية</td></tr><tr><th class="txt">11</th><td class="txt">In the knowledge-based agent, …… adds a new sentence to the KB.</td><td class="txt"><b>b) Tell</b></td><td class="txt">TELL = إضافة</td></tr><tr><th class="txt">12</th><td class="txt">A sentence is …… if it is true in every possible interpretation.</td><td class="txt"><b>c) Valid</b></td><td class="txt">تعريف Valid</td></tr><tr><th class="txt">13</th><td class="txt">A sentence is …… if it is true in no interpretation.</td><td class="txt"><b>b) Unsatisfiable</b></td><td class="txt">تعريف Unsatisfiable</td></tr><tr><th class="txt">14</th><td class="txt">A knowledge-based agent includes a knowledge base and ……</td><td class="txt"><b>a) an inference system</b></td><td class="txt">الاستدلال بيشتق الجديد</td></tr><tr><th class="txt">15</th><td class="txt">To predict continuous values, …… can be used.</td><td class="txt"><b>b) Regression</b></td><td class="txt">أرقام متصلة</td></tr><tr><th class="txt">16</th><td class="txt">Hill-Climbing often gets stuck for:</td><td class="txt"><b>d) All of the mentioned</b></td><td class="txt">local maxima و shoulders و plateaux</td></tr><tr><th class="txt">17</th><td class="txt">Which type of ML requires labeled data?</td><td class="txt"><b>c) Supervised Learning</b></td><td class="txt">داتا معلّمة</td></tr><tr><th class="txt">18</th><td class="txt">Which is an example of uninformed search?</td><td class="txt"><b>b) Depth-First Search (DFS)</b></td><td class="txt">مش محتاج heuristic</td></tr><tr><th class="txt">19</th><td class="txt">Which type learns through feedback (rewards/penalties)?</td><td class="txt"><b>c) Reinforcement Learning</b></td><td class="txt">التعلم بالمكافأة</td></tr><tr><th class="txt">20</th><td class="txt">…… are observations that allow the agent to infer the world state.</td><td class="txt"><b>d) Sensors</b></td><td class="txt">مصدر الملاحظات</td></tr><tr><th class="txt">21</th><td class="txt">The …… search finds the best depth limit by gradually increasing it.</td><td class="txt"><b>b) Iterative deepening search</b></td><td class="txt">يزوّد الحد تدريجيًا</td></tr><tr><th class="txt">22</th><td class="txt">What is the main goal of a classification model?</td><td class="txt"><b>b) To assign labels to different categories</b></td><td class="txt">فئات منفصلة</td></tr><tr><th class="txt">23</th><td class="txt">In binary classification, a false positive means:</td><td class="txt"><b>b) predicts positive when actually negative</b></td><td class="txt">FP = قال positive وهو negative</td></tr><tr><th class="txt">24</th><td class="txt">…… means the algorithm is guaranteed to find a solution when there is one.</td><td class="txt"><b>a) Completeness</b></td><td class="txt">تعريف Completeness</td></tr><tr><th class="txt">25</th><td class="txt">…… determines how much memory is needed to perform the search.</td><td class="txt"><b>d) Space complexity</b></td><td class="txt">الذاكرة</td></tr></tbody></table></div><p class="tbl-cap">الإجابات دي من نموذج الإجابة الرسمي بتاع الورقة.</p><div class="sec-foot"><button class="mark" data-mark="p-final" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="p-mid"><div class="sec-head"><span class="sec-num">02</span><h2>ميدتيرم Fall 2024 · 20 درجة</h2></div>
+<p>ميدتيرم بنفس الشكل ومعاه إجاباته الكاملة: PEAS، خصائص البيئة، تتبّع DFS و UCS، A*، و minimax.</p>
+<h3>Q1 · PEAS للـ Autonomous Taxi</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الحرف</th><th>الإجابة الرسمية</th></tr></thead><tbody><tr><th class="txt">P</th><td class="txt">رحلة آمنة، سريعة، قانونية، مريحة، وأعلى ربح</td></tr><tr><th class="txt">E</th><td class="txt">الطرق، المرور، المارّة، العملاء</td></tr><tr><th class="txt">A</th><td class="txt">الدركسيون، البنزين، الفرامل، الإشارة، الكلاكس</td></tr><tr><th class="txt">S</th><td class="txt">كاميرات، LIDAR، عداد سرعة، GPS، odometer، حساسات الموتور</td></tr></tbody></table></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخاصية</th><th>القيمة</th></tr></thead><tbody><tr><th class="txt">Observable</th><td class="txt">Partially</td></tr><tr><th class="txt">Agents</th><td class="txt">Multi</td></tr><tr><th class="txt">Deterministic</th><td class="txt">Stochastic</td></tr><tr><th class="txt">Episodic</th><td class="txt">Sequential</td></tr><tr><th class="txt">Static</th><td class="txt">Dynamic</td></tr><tr><th class="txt">Discrete</th><td class="txt">Continuous</td></tr></tbody></table></div><p class="tbl-cap">الجدول ده من الإجابة النموذجية، وهو أشهر سؤال في المادة.</p>
+<h3>Q1 · تتبّع DFS من S لـ G</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>i</th><th>Frontier</th><th>Explored</th></tr></thead><tbody><tr><th class="txt">1</th><td class="txt">S</td><td class="txt">—</td></tr><tr><th class="txt">2</th><td class="txt">A, B, C</td><td class="txt">S</td></tr><tr><th class="txt">3</th><td class="txt">D, E, G, B, C</td><td class="txt">S, A</td></tr><tr><th class="txt">4</th><td class="txt">E, G, B, C</td><td class="txt">S, A, D</td></tr><tr><th class="txt">5</th><td class="txt">G, B, C</td><td class="txt">S, A, D, E</td></tr><tr><th class="txt">6</th><td class="txt">B, C</td><td class="txt">S, A, D, E, G</td></tr></tbody></table></div><p class="tbl-cap">المسار: S A D E G. لاحظ إن DFS نزل في أول فرع لحد الآخر.</p>
+<h3>Q1 · تتبّع UCS من S لـ G</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>i</th><th>Frontier</th><th>Explored</th></tr></thead><tbody><tr><th class="txt">1</th><td class="txt">S0</td><td class="txt">—</td></tr><tr><th class="txt">2</th><td class="txt">B1, A3, C8</td><td class="txt">S0</td></tr><tr><th class="txt">3</th><td class="txt">A3, C8, G21</td><td class="txt">S0, B1</td></tr><tr><th class="txt">4</th><td class="txt">D6, C8, E10, G18</td><td class="txt">S0, B1, A3</td></tr><tr><th class="txt">5</th><td class="txt">C8, E10, G18</td><td class="txt">S0, B1, A3, D6</td></tr><tr><th class="txt">6</th><td class="txt">E10, G13</td><td class="txt">S0, B1, A3, D6, C8</td></tr><tr><th class="txt">7</th><td class="txt">G13</td><td class="txt">S0, B1, A3, D6, C8, E10</td></tr><tr><th class="txt">8</th><td class="txt">—</td><td class="txt">S0, B1, A3, D6, C8, E10, G13</td></tr></tbody></table></div><p class="tbl-cap">المسار: S B A D C E G بتكلفة 13. ورقم جنب كل عقدة هو g.</p>
+<h3>Q2 · تتبّع A*</h3>
+<p>محلول كامل بجدول الـ frontier في <a href="essays.html#e4">المسألة 4</a> — التكلفة 8 والمسار S, B, C, D, F, G.</p>
+<h3>Q3 · Minimax</h3>
+<p>سؤال شجرة لعبة (تسمية القيم وتحديد حركة MAX). الطريقة نفسها محلولة في <a href="essays.html#e1">المسألة 1</a>.</p><div class="sec-foot"><button class="mark" data-mark="p-mid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="p-sheets"><div class="sec-head"><span class="sec-num">03</span><h2>شيتات المادة</h2></div>
+<p>ثلاث شيتات في درايف المادة، كلها أسئلة من نوع الورقة. مفيهاش إجابات، فاستخدمها كتدريب بعد ما تخلص الصفحات:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الشيت</th><th>فيه إيه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Sheet #1</span></th><td class="txt">PEAS لـ Interactive English tutor · رسم مساحة حالة الـ vacuum cleaner · تتبّع BFS و DFS و DLS (L=2) و IDS و UCS و Greedy و A* على نفس المساحة</td></tr><tr><th class="txt"><span class="en">Sheet #2</span></th><td class="txt">شجرة لعبة (minimax + alpha-beta) · جدولة امتحانات بقيود (نوع CSP — مش في المنهج)</td></tr><tr><th class="txt"><span class="en">Sheet #3</span></th><td class="txt">جدول حقيقة للاستلزام · CNF + Resolution (KB من 5 جُمل) · 3-NN على بيانات Iris · confusion matrix لموديل كشف سرطان</td></tr></tbody></table></div><p class="tbl-cap">شيت 3 هو أقرب حاجة للورقة: نفس أنواع الأسئلة التلاتة اللي في الفاينل. المسألة 6 في صفحة المقالي هي حل السؤال الأول منه.</p><div class="sec-foot"><button class="mark" data-mark="p-sheets" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="p-how"><div class="sec-head"><span class="sec-num">04</span><h2>إزاي تستفيد من الورق</h2></div>
+<ol>
+<li><b>حل الورقة كاملة على ورقة وقلم</b> قبل ما تفتح الحلول. الوقت المقترح: ساعة وربع.</li>
+<li><b>صحّح بالحل النموذجي</b>، وعلّم على كل درجة ضاعت ومن أنهي نوع.</li>
+<li><b>ارجع للمحاضرة اللي جابت الغلط</b> واقرا القسم المسؤول بس.</li>
+<li><b>حل الشيتات</b> بنفس الطريقة، من غير ما تفتح أي حل.</li>
+</ol>
+<div class="warn" data-label="أهم حاجة"><p>الورقة بتوضح إن <b>35 من 60 درجة</b> في تلات أسئلة مقالية من تلات محاضرات (4 و 7 و 8). لو عرفت تعمل الجداول دي بإيدك، نص الدرجة في جيبك قبل ما تبدأ.</p></div><div class="sec-foot"><button class="mark" data-mark="p-how" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><div class="foot"><p><b>المصدر:</b> فاينل Fall 2024 (بنموذج الإجابة) · ميدتيرم Fall 2024 (بالإجابات) · شيتات 1-3 · درايف المادة.</p><div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div></div></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=3d4dbbf1"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

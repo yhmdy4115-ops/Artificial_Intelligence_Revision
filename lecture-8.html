@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 8 · Learning Agents | مراجعة AI</title>
+<meta name="description" content="شرح محاضرة 8 من سلايدز الدكتور: يعني إيه agent بيتعلم، أنواع الـ ML، الـ KNN، ومقاييس التقييم Accuracy و Precision و Recall و F1 بالأرقام.">
+<link rel="stylesheet" href="assets/style.css?v=76634056">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('aifinal.v1.en');}catch(e){}var t=localStorage.getItem('aifinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('aifinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-8">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">AI</span>
+    <span class="bt"><b>مراجعة AI</b><span>ARTIFICIAL INTELLIGENCE · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (A*، resolution، KNN)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div><div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · مقدمة</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Uninformed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · Informed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · Adversarial</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 6 · Local و GA</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Logic</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link active" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 8 · Learning</span><span class="tag">15 MCQ</span></a>
+</div><div class="nav-group"><p class="gl">المراجعة</p>
+<a class="nav-link" href="review.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">بنك الأسئلة</span><span class="tag">105</span></a>
+<a class="nav-link" href="essays.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">المقالية محلولة</span><span class="tag">6</span></a>
+<a class="nav-link" href="past-papers.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">امتحانات سابقة</span><span class="tag">حل</span></a>
+<a class="nav-link" href="final.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">خطة</span></a>
+</div><div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l8-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l8-agent">يعني إيه Learning Agent</a>
+<a href="#l8-types">أنواع الـ Machine Learning</a>
+<a href="#l8-cls">Classification ولا Regression</a>
+<a href="#l8-mldl">Machine Learning و Deep Learning</a>
+<a href="#l8-process">خطوات التعلم المُوجَّه</a>
+<a href="#l8-terms">المصطلحات: features و labels</a>
+<a href="#l8-fit">Overfitting و Underfitting</a>
+<a href="#l8-knn">KNN خطوة بخطوة</a>
+<a href="#l8-k">إزاي تختار K</a>
+<a href="#l8-cm">Confusion Matrix</a>
+<a href="#l8-metrics">الأربعة مقاييس بالأرقام</a>
+<a href="#l8-recap">ملخص المحاضرة</a>
+<a href="#l8-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. نهى (المحاضرات 1، 2، 3، 4، 6، 7، 8) وامتحانات السنوات السابقة.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content"><div class="hero" id="top"><span class="eyebrow">MACHINE LEARNING</span><h1>Learning Agents</h1><p class="lead">آخر محاضرة في المنهج: يعني إيه agent بيتعلم، أنواع الـ ML، الـ <span class="en">KNN</span> خطوة بخطوة، والـ <span class="en">Accuracy / Precision / Recall / F1</span> بالأرقام — ودي اللي بتيجي سؤال مقالي كامل.</p><div class="chips"><span class="chip">KNN</span><span class="chip t">F1</span><span class="chip v">15 MCQ</span></div><div class="pbar" data-pagebar="lecture-8"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div><section class="sec" id="l8-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2></div>
+<p>المحاضرة دي بتيجي في الورقة <b>سؤال مقالي كامل</b> (confusion matrix + KNN)، وفيها أكبر عدد أسئلة اختيار بعد محاضرة 1. وكلها من الحاجات اللي تحت دي.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>اللي بيتسأل</th><th>شكله في الورقة</th></tr></thead><tbody><tr><th class="txt">Confusion matrix</th><td class="txt">«Calculate the Accuracy, Precision, Recall, and F1 score»</td></tr><tr><th class="txt">KNN</th><td class="txt">«Use K-Nearest Neighbour to identify the type of X using K=1 then K=3»</td></tr><tr><th class="txt">أنواع الـ ML</th><td class="txt">«Which type requires labeled data?» → supervised · «learns through rewards/penalties» → reinforcement</td></tr><tr><th class="txt">Classification/Regression</th><td class="txt">«To predict continuous values …… can be used» → regression</td></tr><tr><th class="txt">مصطلحات</th><td class="txt">«In a binary classification, a false positive means ……»</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l8-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-agent"><div class="sec-head"><span class="sec-num">02</span><h2>يعني إيه Learning Agent</h2></div>
+<p>الـ agent بيتعلم لو <b>حسّن أداءه في مهام مستقبلية</b> بعد ما لاحظ حاجات في العالم. وباستخدام خبرته ومعرفته الداخلية، بيقدر ينتج معرفة جديدة.</p>
+<p>وبيدي داتا تجريبية، بيتعلم القواعد العامة اللي بتحكم الداتا، ويعمل تنبؤات صح على داتا جديدة.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>مثال السلايد</th><th>اللي بيوضحه</th></tr></thead><tbody><tr><th class="txt">طفل عنده 3 سنين</th><td class="txt">اتقاله إن حاجات معينة في البيت «كراسي»، فاتعلم مفهوم الكرسي وبقى يعرف كراسي ما شفهاش قبل كده</td></tr><tr><th class="txt">واحد بيشوف ماتش كورة لأول مرة</th><td class="txt">من الأفعال وتعليق المعلقين، بيستنتج قواعد اللعبة</td></tr></tbody></table></div><p class="tbl-cap">الفكرة: التعلم = استخلاص قاعدة عامة من أمثلة، مش حفظ الأمثلة.</p><div class="sec-foot"><button class="mark" data-mark="l8-agent" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-types"><div class="sec-head"><span class="sec-num">03</span><h2>أنواع الـ Machine Learning</h2></div>
+<p>قبل الأنواع، السلايد بيفرّق بين AI و ML:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المصطلح</th><th>تعريف السلايد</th></tr></thead><tbody><tr><th class="txt"><span class="en">Artificial Intelligence</span></th><td class="txt">كل المهام اللي الكمبيوتر بيعمل فيها قرارات</td></tr><tr><th class="txt"><span class="en">Machine Learning</span></th><td class="txt">كل المهام اللي الكمبيوتر بيعمل فيها قرارات <b>بناءً على داتا</b></td></tr></tbody></table></div>
+<p>والبشري بياخد قراراته بطريقتين: بالمنطق والاستدلال، أو بالخبرة. والـ ML بيبني <b>model</b> (مجموعة قواعد بتمثل الداتا وتستخدم في التنبؤ) باستخدام <b>algorithm</b> (إجراء لحل المشكلة، هدفه بناء الموديل).</p>
+<h3>الأنواع الثلاثة</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>الفكرة</th><th>أمثلة/ملاحظات السلايد</th></tr></thead><tbody><tr><th class="txt"><span class="en">Supervised learning</span></th><td class="txt">داتا <b>مُعلَّمة</b> (labeled): عندنا المدخلات والمخرجات الصح</td><td class="txt">التصنيف والانحدار</td></tr><tr><th class="txt"><span class="en">Unsupervised learning</span></th><td class="txt">داتا <b>غير معلّمة</b>، بندوّر على بنية جواها</td><td class="txt">Clustering: تجميع النقاط المتشابهة بدون تصنيفات مسبقة</td></tr><tr><th class="txt"><span class="en">Reinforcement learning</span></th><td class="txt">الموديل بيحس بالبيئة، بيعمل أفعال، وبيتعدّل حسب <b>مكافأة أو عقاب</b></td><td class="txt">التعلم بالتجربة والخطأ</td></tr></tbody></table></div><p class="tbl-cap">سؤال «أي نوع محتاج داتا معلّمة؟» = supervised. «أي نوع بيتعلم من مكافأة/عقاب؟» = reinforcement.</p><div class="sec-foot"><button class="mark" data-mark="l8-types" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-cls"><div class="sec-head"><span class="sec-num">04</span><h2>Classification ولا Regression</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>المخرجات</th><th>السؤال اللي بيجاوبه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Classification</span></th><td class="txt">قيم <b>منفصلة</b> (فئات)</td><td class="txt">البيان ده ينتمي لأنهي فئة؟</td></tr><tr><th class="txt"><span class="en">Regression</span></th><td class="txt">قيم <b>متصلة</b> (أرقام)</td><td class="txt">القيمة الرقمية المتوقعة للبيان ده كام؟</td></tr></tbody></table></div><p class="tbl-cap">أمثلة السلايد: توقع سعر بيت → regression · توقع فئة العمر (ثانوي/جامعي/خريج) → classification · الموافقة على قرض → classification.</p><div class="tip" data-label="القاعدة السريعة"><p>لو الإجابة رقم على مقياس متصل (سعر، درجة حرارة، مسافة) → <b>regression</b>. لو الإجابة فئة من عدد محدود (نعم/لا، نوع، صنف) → <b>classification</b>.</p></div><div class="sec-foot"><button class="mark" data-mark="l8-cls" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-mldl"><div class="sec-head"><span class="sec-num">05</span><h2>Machine Learning و Deep Learning</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>المقارنة</th><th>Machine Learning</th><th>Deep Learning</th></tr></thead><tbody><tr><th class="txt">حجم الداتا</th><td class="txt">بيتناسب مع مشاكل الداتا محدودة والعلاقات فيها بسيطة نسبيًا</td><td class="txt">بيتألق مع داتا كبيرة وأنماط معقدة</td></tr><tr><th class="txt">استخراج الخصائص</th><td class="txt"><b>يدوي</b> (manual feature engineering)</td><td class="txt">تلقائي عبر شبكات عصبية متعددة الطبقات</td></tr><tr><th class="txt">المتطلبات</th><td class="txt">أقل</td><td class="txt">قدرة حسابية كبيرة</td></tr></tbody></table></div><p class="tbl-cap">الفرق الجوهري في الامتحان: مين بيعمل feature engineering.</p><div class="sec-foot"><button class="mark" data-mark="l8-mldl" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-process"><div class="sec-head"><span class="sec-num">06</span><h2>خطوات التعلم المُوجَّه</h2></div>
+<p>في التعلم المُوجَّه: عندنا دالة <b>f()</b> مجهولة بتاخد مدخل x وترجّع مخرج y = f(x). إحنا بنبني <b>h</b> بحيث توافق f على مجموعة التدريب.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المرحلة</th><th>اللي بيحصل</th></tr></thead><tbody><tr><th class="txt"><span class="en">Training</span></th><td class="txt">بندي المتعلم أمثلة من D(train)، وبيرجّع موديل g(x)</td></tr><tr><th class="txt"><span class="en">Testing</span></th><td class="txt">بنحتفظ بجزء من الداتا المعلّمة للاختبار، وبنقارن التنبؤات بالتصنيفات الحقيقية</td></tr></tbody></table></div>
+<h3>خطوات العملية (السلايد)</h3>
+<ol>
+<li><b>Data Acquisition</b>: تجميع الداتا من مصادرها.</li>
+<li><b>Data cleaning</b>: تحويل الداتا الخام لصيغة صالحة للتدريب والاختبار.</li>
+<li><b>Model Training</b>: تغذية الداتا للموديل، وتعديل معاملاته تكرارًا لتقليل الفرق بين تنبؤاته والقيم الحقيقية.</li>
+<li><b>Model Testing</b>: تقييم الأداء بمقاييس مختلفة حسب نوع المهمة (regression أو classification).</li>
+<li><b>Model Deployment</b>: دمجه في بيئة إنتاج عشان يعمل تنبؤات على داتا جديدة.</li>
+</ol><div class="sec-foot"><button class="mark" data-mark="l8-process" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-terms"><div class="sec-head"><span class="sec-num">07</span><h2>المصطلحات: features و labels</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>المصطلح</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Features</span></th><td class="txt">متغيرات الإدخال اللي الموديل بيستخدمها للتنبؤ</td></tr><tr><th class="txt"><span class="en">Labels</span></th><td class="txt">المخرج أو المتغير الهدف اللي الموديل بيتوقعه</td></tr><tr><th class="txt"><span class="en">Training set</span></th><td class="txt">جزء من الداتا بيتدرب عليه الموديل</td></tr><tr><th class="txt"><span class="en">Test set</span></th><td class="txt">داتا مشافهاش قبل كده، بتستخدم لتقييم الأداء النهائي</td></tr></tbody></table></div>
+<h3>أنواع الـ Features</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>أمثلة</th></tr></thead><tbody><tr><th class="txt">Numerical</th><td class="txt">كميات مقاسة: continuous (طول، حرارة) و discrete (عدد أطفال، عدد مشتريات)</td></tr><tr><th class="txt">Categorical</th><td class="txt">فئات: nominal (جنس، بلد، لون — مفيش ترتيب) و ordinal (مستوى تعليم، تقييم — فيه ترتيب)</td></tr><tr><th class="txt">Text</th><td class="txt">كلمات وجُمل ومستندات (NLP)</td></tr><tr><th class="txt">Image</th><td class="txt">بكسلات وأشكال وحواف (computer vision)</td></tr><tr><th class="txt">Time-Series</th><td class="txt">داتا متسلسلة زمنيًا (أسعار أسهم، قراءات حساسات)</td></tr></tbody></table></div><p class="tbl-cap">الفرق بين nominal و ordinal بيتسأل: ordinal فيه ترتيب有意义 (High School < Bachelor < Master < PhD)، nominal لأ.</p><div class="sec-foot"><button class="mark" data-mark="l8-terms" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-fit"><div class="sec-head"><span class="sec-num">08</span><h2>Overfitting و Underfitting</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>المشكلة</th><th>معناها</th><th>علامتها</th></tr></thead><tbody><tr><th class="txt"><span class="en">Overfitting</span></th><td class="txt">بتدي اهتمام زيادة لتفاصيل داتا التدريب فمش بتقدر تعمّم</td><td class="txt">الموديل «بيحفظ» الضوضاء (noise) مش النمط</td></tr><tr><th class="txt"><span class="en">Underfitting</span></th><td class="txt">كان قدامه فرصة يتعلم أكتر ومااتعلمش، أو الداتا مش كفاية</td><td class="txt">أداء ضعيف حتى على داتا التدريب</td></tr></tbody></table></div><p class="tbl-cap">السلايد: الموديل <b>مايصحّ</b> يكون مظبوط على داتا التدريب؛ المطلوب إنه يعمّم كويس على داتا جديدة.</p><div class="warn" data-label="سؤال متكرر"><p>لو الموديل دقيق جدًا على التدريب وضعيف على الاختبار → <b>overfitting</b>. لو ضعيف على الاتنين → <b>underfitting</b>.</p></div><div class="sec-foot"><button class="mark" data-mark="l8-fit" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-knn"><div class="sec-head"><span class="sec-num">09</span><h2>KNN خطوة بخطوة</h2></div>
+<p><b>K-Nearest Neighbor</b> من أبسط خوارزميات التصنيف: بيخزّن كل الحالات المتاحة، وبيصنّف الحالة الجديدة على أساس <b>مقياس تشابه</b> (زي دالة مسافة).</p>
+<ol>
+<li><b>اختار K</b> (عدد الجيران).</li>
+<li><b>هات الـ K أقرب جيران</b> للنقطة الجديدة حسب <b>المسافة الإقليدية</b>.</li>
+<li><b>عُدّ</b> كام واحد في كل فئة من الجيران دول.</li>
+<li><b>صنّف</b> النقطة الجديدة بالفئة اللي عندها أكبر عدد.</li>
+</ol>
+<p>والمسافة الإقليدية بين نقطتين:</p>
+<p style="text-align:center" class="mono" dir="ltr">d = √((x₂ − x₁)² + (y₂ − y₁)²)</p>
+<div class="tip" data-label="مثال السلايد"><p>بنقطة جديدة و K = 5: طلع 3 جيران من Category 1 و2 من Category 2 → النقطة بتتصنف <b>Category 1</b>، لأنها الأغلبية بين الجيران.</div><div class="sec-foot"><button class="mark" data-mark="l8-knn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-k"><div class="sec-head"><span class="sec-num">10</span><h2>إزاي تختار K</h2></div>
+<p>K بيتحدد <b>تجريبيًا</b>، مش بمعادلة:</p>
+<ol>
+<li>ابدأ بـ K = 1، واستخدم مجموعة اختبار عشان تقيس نسبة الخطأ.</li>
+<li>كرر بـ K = K + 2.</li>
+<li>اختار K اللي نسبة الخطأ عنده أقل.</li>
+</ol>
+<div class="warn" data-label="ليه K وتر؟"><p>السلايد بيقول: <b>K لازم يكون عدد فردي</b> عشان نتجنب التعادل (ties) لما الفئتين ياخدوا نفس عدد الجيران.</p></div><div class="sec-foot"><button class="mark" data-mark="l8-k" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-cm"><div class="sec-head"><span class="sec-num">11</span><h2>Confusion Matrix</h2></div>
+<p>الـ confusion matrix وصف تفصيلي لأخطاء التنبؤ: عدد التنبؤات الصح والغلط مقارنة بالواقع. ومقاسها <b>N×N</b> حيث N عدد الفئات.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr></thead><tbody><tr><th class="txt"><b>Actual positive</b></th><td class="txt">TP (true positive)</td><td class="txt">FN (false negative)</td></tr><tr><th class="txt"><b>Actual negative</b></th><td class="txt">FP (false positive)</td><td class="txt">TN (true negative)</td></tr></tbody></table></div><p class="tbl-cap">الشكل ده هو اللي بتحط فيه أرقام السؤال. لو الأرقام اتلغبطت، كل المقاييس هتطلع غلط.</p>
+<h3>إيه الأسوأ: FP ولا FN؟ (مثال السلايد)</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الحالة</th><th>FP معناه</th><th>FN معناه</th><th>الأسوأ</th></tr></thead><tbody><tr><th class="txt">تشخيص طبي (مريض/سليم)</th><td class="txt">قال لمريض إنه سليم</td><td class="txt">قال لسليم إنه مريض</td><td class="txt"><b>FP</b> (سيبنا مريض من غير علاج)</td></tr><tr><th class="txt">فلتر spam</th><td class="txt">إيميل مهم اتحوّل لـ spam</td><td class="txt">إيميل spam وصل للـ inbox</td><td class="txt"><b>FP</b> (ضيّعنا إيميل مهم)</td></tr></tbody></table></div><p class="tbl-cap">الإجابة بتعتمد على الحالة، والسؤال بيسأل «إيه الأسوأ في المثال ده؟» — فجاوب من معنى الغلطة مش من رقم.</p><div class="sec-foot"><button class="mark" data-mark="l8-cm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-metrics"><div class="sec-head"><span class="sec-num">12</span><h2>الأربعة مقاييس بالأرقام</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المقياس</th><th>المعادلة</th><th>بيجاوب على سؤال</th></tr></thead><tbody><tr><th class="txt"><span class="en">Accuracy</span></th><td class="txt">(TP + TN) / Total</td><td class="txt">نسبة اللي اتصنّف صح من الكل</td></tr><tr><th class="txt"><span class="en">Precision</span></th><td class="txt">TP / (TP + FP)</td><td class="txt">من كل اللي قلت عليه positive، كام فيهم صح فعلًا؟</td></tr><tr><th class="txt"><span class="en">Recall</span></th><td class="txt">TP / (TP + FN)</td><td class="txt">من كل اللي positive فعلًا، كام واحد لقيتهم؟</td></tr><tr><th class="txt"><span class="en">F1</span></th><td class="txt">2 × (P × R) / (P + R)</td><td class="txt">المتوسط التوافقي بين الدقة والتغطية</td></tr></tbody></table></div>
+<h3>مثال السلايد بالأرقام (M1 و M2)</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المقياس</th><th>M1</th><th>M2</th></tr></thead><tbody><tr><th class="txt">المصفوفة</th><td class="txt">TP=2 · FN=6 · FP=1 · TN=1</td><td class="txt">TP=1 · FN=7 · FP=0 · TN=2</td></tr><tr><th class="txt">Precision</th><td class="txt">2/3 = 0.33</td><td class="txt">0/1 = 0</td></tr><tr><th class="txt">Recall</th><td class="txt">2/8 = 0.25 → السلايد كتبها 1/2 = 0.5</td><td class="txt">0/2 = 0</td></tr><tr><th class="txt">F1</th><td class="txt">0.4</td><td class="txt">0</td></tr></tbody></table></div><p class="tbl-cap">خد بالك: السلايد نفسه بيحسب Recall لـ M1 = 1/2 في الشريحة، وبعدها في الجدول النهائي بيحط 0.5 — الاتنين نفس الرقم. لو حليت بمصفوفة السؤال، احسب بالمعادلة زي ما هي.</p>
+<h3>ليه Accuracy مش كفاية؟</h3>
+<p>السلايد بيحط مثال 3 فئات: Accuracy = (3+3+1)/10 = 0.7 وده يبان كويس، لكن الفئة التالتة كلها غلط. الـ Accuracy مقياس كويس بس لما الفئات <b>متوازنة</b>. عشان كده بنستخدم <b>Macro-F1</b>: متوسط F1 لكل فئة على حدة.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الفئة</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody><tr><th class="txt">C1</th><td class="txt">0.75</td><td class="txt">0.75</td><td class="txt">0.75</td></tr><tr><th class="txt">C2</th><td class="txt">1</td><td class="txt">0.75</td><td class="txt">0.86</td></tr><tr><th class="txt">C3</th><td class="txt">0.333</td><td class="txt">0.5</td><td class="txt">0.4</td></tr><tr><th class="txt"><b>Macro-F1</b></th><td class="txt"></td><td class="txt"></td><td class="txt"><b>(0.75 + 0.86 + 0.4) / 3 = 0.67</b></td></tr></tbody></table></div><p class="tbl-cap">ده مثال السلايد بالنص، وجمعه مقسوم على عدد الفئات.</p><div class="sec-foot"><button class="mark" data-mark="l8-metrics" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-recap"><div class="sec-head"><span class="sec-num">13</span><h2>ملخص المحاضرة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>السؤال</th><th>الإجابة</th></tr></thead><tbody><tr><th class="txt">Supervised ولا unsupervised؟</th><td class="txt">المعلّمة supervised · غير المعلّمة unsupervised (clustering)</td></tr><tr><th class="txt">Classification ولا regression؟</th><td class="txt">فئات منفصلة / أرقام متصلة</td></tr><tr><th class="txt">KNN بيعمل إيه؟</th><td class="txt">بياخد K أقرب جيران بالمسافة الإقليدية، ويصنّف بالأغلبية</td></tr><tr><th class="txt">K إزاي؟</th><td class="txt">تجريبيًا بنسبة الخطأ · ويفضل فردي</td></tr><tr><th class="txt">Precision؟</th><td class="txt">TP / (TP + FP)</td></tr><tr><th class="txt">Recall؟</th><td class="txt">TP / (TP + FN)</td></tr><tr><th class="txt">F1؟</th><td class="txt">2PR / (P + R)</td></tr><tr><th class="txt">Overfitting؟</th><td class="txt">حفظ الضوضاء ومش بيتعمم</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l8-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l8-qa"><div class="sec-head"><span class="sec-num">14</span><h2>أسئلة الامتحان بإجاباتها</h2></div><p class="mini">15 سؤال على أنواع الـ ML والـ KNN والمقاييس. سؤال الـ confusion matrix + KNN المقالي محلول في صفحة الأسئلة المقالية.</p><details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Which of the following types of machine learning requires labeled data to train the model?</span><span class="ask" dir="rtl"><b>المقصود:</b> أي نوع محتاج تصنيفات جاهزة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Unsupervised Learning</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Reinforcement Learning</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Supervised Learning</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Semi-supervised Learning</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Supervised learning</b> بيشتغل على داتا معلّمة (features + labels). الـ unsupervised بيشتغل على داتا غير معلّمة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">……… is a type of machine learning in which the agent interacts with an environment and learns through feedback (rewards or penalties).</span><span class="ask" dir="rtl"><b>المقصود:</b> التعلم بالمكافأة والعقاب.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Supervised Learning</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Unsupervised Learning</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Reinforcement Learning</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Semi-supervised Learning</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Reinforcement learning</b>: الموديل بيحس بالبيئة، بيعمل أفعال، وبيتعدّل حسب المكافأة أو العقاب.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">To predict continuous values, ……… can be used as a machine learning model.</span><span class="ask" dir="rtl"><b>المقصود:</b> القيم المتصلة = انحدار.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Classification</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Regression</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Clustering</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">None of the mentioned</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Regression</b> بيطلع أرقام متصلة (سعر، درجة حرارة). Classification بيطلع فئات منفصلة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">What is the main goal of a classification model?</span><span class="ask" dir="rtl"><b>المقصود:</b> الفرق بينه وبين regression.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">To predict continuous values</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">To assign labels to different categories</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">To reduce data dimensionality</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">To group similar data points into clusters</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>إسناد تصنيفات لفئات</b>. التوقع بالقيم المتصلة regression، والتجميع clustering.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">In a binary classification problem, a false positive means:</span><span class="ask" dir="rtl"><b>المقصود:</b> اقرأ الجملة بالراحة: FP = قال positive وهو مش positive.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The model correctly predicts the negative class</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The model incorrectly predicts the positive class when it is actually negative</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The model correctly predicts the positive class</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The model incorrectly predicts the negative class when it is actually positive</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>False positive</b>: تنبأ بـ positive والحقيقة negative. الاختيار الأخير ده false <b>negative</b>.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">KNN classifies a new data point based on:</span><span class="ask" dir="rtl"><b>المقصود:</b> KNN بيشتغل إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A decision tree built from the data</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A similarity measure such as a distance function</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A set of if-then rules</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Random sampling</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>KNN بيخزّن كل الحالات ويصنّف الجديدة بـ <b>مقياس تشابه</b> (زي المسافة الإقليدية).</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">In the KNN algorithm, step 2 is to:</span><span class="ask" dir="rtl"><b>المقصود:</b> الخطوة التانية من الأربعة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Count the number of data points in each category</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Take the K nearest neighbours according to the Euclidean distance</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Choose the number K</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Assign the new point to the most frequent category</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الترتيب: (1) اختار K، (2) هات الـ K أقرب جيران بالمسافة، (3) عُدّ الفئات، (4) صنّف بالأغلبية.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">Why should K be an odd number in KNN?</span><span class="ask" dir="rtl"><b>المقصود:</b> سبب عملي ذكره السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">To make the algorithm faster</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">To avoid ties between categories</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">To reduce overfitting</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Because distances are always odd</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>عشان نتجنب التعادل</b> لما فئتين ياخدوا نفس عدد الجيران. وK بيتحدد تجريبيًا بأقل نسبة خطأ.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">Precision is defined as:</span><span class="ask" dir="rtl"><b>المقصود:</b> من كل اللي قلت عليه positive، كام صح؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">TP / (TP + FN)</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">TP / (TP + FP)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">(TP + TN) / Total</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">2PR / (P + R)</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Precision = TP / (TP + FP)</b>. TP/(TP+FN) هي Recall، والكل على Total هي Accuracy.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Recall is defined as:</span><span class="ask" dir="rtl"><b>المقصود:</b> من كل اللي positive فعلًا، كام لقيت؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">TP / (TP + FN)</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">TP / (TP + FP)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">(TP + TN) / Total</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">TN / (TN + FP)</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Recall = TP / (TP + FN)</b>: نسبة الحالات الموجبة الحقيقية اللي الموديل لقاها.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">The F1 score is:</span><span class="ask" dir="rtl"><b>المقصود:</b> إيه علاقة F1 بالدقة والتغطية؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The arithmetic mean of precision and recall</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The harmonic mean of precision and recall</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The product of precision and recall</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The difference between precision and recall</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>F1 = 2PR/(P+R)، وهي <b>المتوسط التوافقي</b> بين Precision و Recall.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Overfitting occurs when:</span><span class="ask" dir="rtl"><b>المقصود:</b> تعريف السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The model is too simple to capture the pattern</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The model pays too much attention to the training data and cannot generalize</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The model has too few features</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The training set is too large</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Overfitting</b>: الموديل بيركّز على تفاصيل داتا التدريب (والضوضاء) فمش بيتعمم على داتا جديدة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">Which of the following is an example of unsupervised learning?</span><span class="ask" dir="rtl"><b>المقصود:</b> إيه اللي مش محتاج تصنيفات؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Spam classification</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Predicting house prices</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Clustering customers into groups</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Handwritten digit classification</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Clustering</b> هو الشكل الشائع للـ unsupervised: بيجمّع نقاط متشابهة بدون تصنيفات مسبقة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">In supervised learning, the "labels" are:</span><span class="ask" dir="rtl"><b>المقصود:</b> المصطلحات.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The input variables used for prediction</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The output/target variable the model predicts</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The names of the features</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The evaluation metric</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Labels</b> = المخرج/الهدف. <b>Features</b> = متغيرات الإدخال.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">A model that performs very well on the training data but poorly on the test data is:</span><span class="ask" dir="rtl"><b>المقصود:</b> علامة المشكلة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Underfitting</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Overfitting</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Well generalized</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Undertrained</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Overfitting</b>: حفظ التدريب ومش قادر يعمّم. لو ضعيف على الاتنين يبقى underfitting.</p></div></details><div class="sec-foot"><button class="mark" data-mark="l8-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><div class="foot"><p><b>المصدر:</b> سلايدز الدكتور للمحاضرة (محاضرة 8 · Learning Agents) · 15 سؤال اختيار من متعدد بإجاباتهم.</p><div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div></div></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=3d4dbbf1"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 3 · Informed Search | مراجعة AI</title>
+<meta name="description" content="شرح محاضرة 3 من سلايدز الدكتور: الـ heuristic، Greedy Best-First، A*، والـ admissible والـ consistent.">
+<link rel="stylesheet" href="assets/style.css?v=76634056">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('aifinal.v1.en');}catch(e){}var t=localStorage.getItem('aifinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('aifinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-3">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">AI</span>
+    <span class="bt"><b>مراجعة AI</b><span>ARTIFICIAL INTELLIGENCE · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (A*، resolution، KNN)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div><div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · مقدمة</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Uninformed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link active" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · Informed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · Adversarial</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 6 · Local و GA</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Logic</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 8 · Learning</span><span class="tag">15 MCQ</span></a>
+</div><div class="nav-group"><p class="gl">المراجعة</p>
+<a class="nav-link" href="review.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">بنك الأسئلة</span><span class="tag">105</span></a>
+<a class="nav-link" href="essays.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">المقالية محلولة</span><span class="tag">6</span></a>
+<a class="nav-link" href="past-papers.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">امتحانات سابقة</span><span class="tag">حل</span></a>
+<a class="nav-link" href="final.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">خطة</span></a>
+</div><div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l3-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l3-heur">الـ Heuristic: يعني إيه h(n)</a>
+<a href="#l3-best">Best-First Search</a>
+<a href="#l3-greedy">Greedy Best-First</a>
+<a href="#l3-astar">A*: g(n) + h(n)</a>
+<a href="#l3-trace">تتبّع A* خطوة بخطوة</a>
+<a href="#l3-opt">إمتى A* يبقى أمثل؟</a>
+<a href="#l3-example">مثال admissible و consistent بالأرقام</a>
+<a href="#l3-compare">مقارنة الثلاثة</a>
+<a href="#l3-recap">ملخص المحاضرة</a>
+<a href="#l3-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. نهى (المحاضرات 1، 2، 3، 4، 6، 7، 8) وامتحانات السنوات السابقة.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content"><div class="hero" id="top"><span class="eyebrow">INFORMED SEARCH</span><h1>Informed Search</h1><p class="lead">لما يبقى عندك تخمين ذكي: <span class="en">Greedy</span> بيحسب <span class="en">h(n)</span> بس، و<span class="en">A*</span> بيحسب <span class="en">g(n)+h(n)</span>. والفرق بينهم هو الفرق بين «سريع ومش مضمون» و«مضمون لو الـ heuristic admissible».</p><div class="chips"><span class="chip">A*</span><span class="chip t">admissible</span><span class="chip v">15 MCQ</span></div><div class="pbar" data-pagebar="lecture-3"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div><section class="sec" id="l3-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2></div>
+<p>أسئلة المحاضرة دي نوعين: تعريفات (يعني إيه heuristic، يعني إيه admissible)، وسؤال «A* بيحسب إيه». وفيها سؤال شبه مضمون في الورقة: <b>ليه A* مش أمثل في المثال ده؟</b> والجواب دايمًا واحد: لأن الـ heuristic بيبالغ.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>اللي بيتسأل</th><th>شكله في الورقة</th></tr></thead><tbody><tr><th class="txt">A* بيجمع إيه</th><td class="txt">«A* search combines ……» → uniform-cost و greedy</td></tr><tr><th class="txt">admissible</th><td class="txt">«h is admissible if …» → h(n) ≤ h*(n) لكل n</td></tr><tr><th class="txt">consistent</th><td class="txt">«h is consistent if …» → h(n) ≤ c(n,a,n') + h(n')</td></tr><tr><th class="txt">greedy vs A*</th><td class="txt">«Greedy best-first is …» → مش كامل ومش أمثل</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l3-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-heur"><div class="sec-head"><span class="sec-num">02</span><h2>الـ Heuristic: يعني إيه h(n)</h2></div>
+<p><b>h(n)</b> = التقدير بتاع أرخص طريق من الحالة عند العقدة n لحد الهدف. وهي:</p>
+<ul>
+<li>دالة <b>موجبة</b> (nonnegative) وخاصة بكل مشكلة.</li>
+<li>عندها شرط واحد: لو n حالة هدف، يبقى <b>h(n) = 0</b>.</li>
+<li>على عكس g(n)، بتعتمد على الحالة عند العقدة دي بس، مش على الطريق اللي وصلها.</li>
+</ul>
+<p>مثال السلايد: في الملاحة، الـ heuristic بتتقدّر بالمسافة في خط مستقيم للهدف.</p>
+<h3>مثال 8-puzzle (أشهر مثال في الورقة)</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الـ heuristic</th><th>بتقيس إيه</th><th>القيمة في مثال السلايد</th></tr></thead><tbody><tr><th class="txt"><span class="en">h1 = misplaced tiles</span></th><td class="txt">عدد القطع اللي في مكان غلط</td><td class="txt">6</td></tr><tr><th class="txt"><span class="en">h2 = Manhattan distance</span></th><td class="txt">مجموع مسافات كل قطعة لمكانها الصح</td><td class="txt">2+3+0+1+3+0+3+1 = 13</td></tr></tbody></table></div><p class="tbl-cap">السلايد بيقول الاتنين صالحين. h2 أقرب للحقيقة (أكبر) من h1، فبتوجّه البحث أحسن.</p>
+<p>وفي أمثلة تانية على السلايد: «most wins» في Tic-Tac-Toe، و«عدد الكتب اللي لسه مش في مكانها» في مشكلة الكتب المتراكمة.</p><div class="sec-foot"><button class="mark" data-mark="l3-heur" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-best"><div class="sec-head"><span class="sec-num">03</span><h2>Best-First Search</h2></div>
+<p>ده الإطار العام: كل عقدة بتاخد قيمة تقييم <b>f(n)</b>، والقاعدة الأساسية إن العقدة اللي عندها <b>أقل f(n)</b> هي اللي بتتوسّع الأول. وأي خوارزمية best-first لازم تحط <b>h(n)</b> كجزء من f(n).</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخوارزمية</th><th>f(n)</th></tr></thead><tbody><tr><th class="txt"><span class="en">Greedy best-first</span></th><td class="txt">f(n) = h(n)</td></tr><tr><th class="txt"><span class="en">A*</span></th><td class="txt">f(n) = g(n) + h(n)</td></tr></tbody></table></div><div class="tip" data-label="ليه اسمها best-first؟"><p>لأنها دايمًا بتاخد «الأحسن» حسب دالة التقييم، مش حسب ترتيب الإدخال. والفرق بين كل خوارزميات الـ informed هو تعريف f(n).</p></div><div class="sec-foot"><button class="mark" data-mark="l3-best" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-greedy"><div class="sec-head"><span class="sec-num">04</span><h2>Greedy Best-First</h2></div>
+<p><b>القاعدة:</b> f(n) = h(n) بس. يعني بتوسّع العقدة اللي «شكلها» أقرب للهدف، من غير ما تحسب التكلفة اللي دفعتها لحد دلوقتي.</p>
+<h3>مثال Romania (من Arad لـ Bucharest)</h3>
+<p>الـ h المستخدمة هي <b>h<sub>SLD</sub></b>: المسافة في خط مستقيم من العقدة لـ Bucharest. h<sub>SLD</sub>(Arad) = 366.</p>
+<ol>
+<li>من Arad، أقرب عقدة للهدف هي <b>Sibiu</b> (مش Zerind ولا Timisoara).</li>
+<li>من Sibiu، الأقرب هو <b>Fagaras</b>.</li>
+<li>Fagaras بتولّد <b>Bucharest</b>، وهو الهدف. خلاص.</li>
+</ol>
+<div class="warn" data-label="النتيجة: مش أمثل ومش كامل"><p><b>مش أمثل:</b> الطريق اللي اختاره (عبر Sibiu و Fagaras) أطول من طريق Rimnicu Vilcea و Pitesti بـ <b>32 كم</b>. <b>مش كامل:</b> ممكن يلف في دايرة — مثال السلايد: من Iasi لـ Fagaras، الـ Iasi أقرب لـ Fagaras من Vaslui، فبيروح Iasi → Neamt → Iasi → Neamt → …</p></div><div class="paper"><span class="lbl">✎ السطر اللي تحفظه</span><p>«Greedy best-first search uses f(n) = h(n). It is neither complete nor optimal; it can loop, and it ignores the cost already paid.»</p></div><div class="sec-foot"><button class="mark" data-mark="l3-greedy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-astar"><div class="sec-head"><span class="sec-num">05</span><h2>A*: g(n) + h(n)</h2></div>
+<p><b>A*</b> بيجمع الاتنين:</p>
+<p style="text-align:center;font-size:18px" class="mono" dir="ltr">f(n) = g(n) + h(n)</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الجزء</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><b>g(n)</b></th><td class="txt">التكلفة الفعلية من البداية لحد n (backward cost)</td></tr><tr><th class="txt"><b>h(n)</b></th><td class="txt">التقدير بتاع التكلفة من n للهدف (forward cost)</td></tr><tr><th class="txt"><b>f(n)</b></th><td class="txt">التقدير الكلي لتكلفة الطريق اللي بيعدّي من n</td></tr></tbody></table></div>
+<p>يعني A* = <b>UCS</b> (بيرتب بـ g) + <b>Greedy</b> (بيرتب بـ h). و<b>A* كامل وأمثل</b> (بشرط الـ heuristic، وهنشوف تحت).</p>
+<div class="warn" data-label="النقطة اللي بتضيع درجات"><p>A* بيقف لما <b>يسحب</b> الهدف من الـ frontier، <b>مش لما يضيفه</b>. السلايد بيقولها بالحرف: «The algorithm terminates when we dequeue a goal, not when we enqueue a goal». عشان كده ممكن الهدف يدخل الـ frontier بقيمة 10، وبعدين يدخل تاني بقيمة 8 ويتسحب بالـ 8.</p></div><div class="sec-foot"><button class="mark" data-mark="l3-astar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-trace"><div class="sec-head"><span class="sec-num">06</span><h2>تتبّع A* خطوة بخطوة</h2></div>
+<p>ده مثال السلايد بالحرف، والـ frontier مكتوبة بقيمة f بين قوسين:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخطوة</th><th>الـ Frontier بعد السحب</th></tr></thead><tbody><tr><th class="txt">1</th><td class="txt">S(10)</td></tr><tr><th class="txt">2</th><td class="txt">B(3) · A(8)</td></tr><tr><th class="txt">3</th><td class="txt">C(3) · A(8)</td></tr><tr><th class="txt">4</th><td class="txt">A(8) · G(10)</td></tr><tr><th class="txt">5</th><td class="txt"><b>G(8)</b> ← الهدف اتسحب بـ 8</td></tr></tbody></table></div><p class="tbl-cap">لاحظ إن G دخلت مرة بـ 10، لكن A* ما وقفش وقتها، لأن في عقدة أرخص في الـ frontier.</p>
+<p>وفي المثال التاني على السلايد (اللي فيه إعادة زيارة C و D و G) الـ frontier بتبدأ S(10) وتنتهي G(9.5)، والفرق إن الـ heuristic هناك مختلفة، فالعقد بتتزار تاني بقيمة أقل. الفكرة نفسها: الـ frontier مرتبة بـ f، وأي عقدة بتتحسن قيمتها بتدخل تاني.</p><div class="sec-foot"><button class="mark" data-mark="l3-trace" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-opt"><div class="sec-head"><span class="sec-num">07</span><h2>إمتى A* يبقى أمثل؟</h2></div>
+<p>السلايد بيحط مثال بيوريك A* بيطلع طريق مش أمثل، والسبب: <b>الـ heuristic بتقدّر أعلى من الحقيقة</b>.</p>
+<p>عشان A* يبقى أمثل، لازم الـ h تكون <b>admissible</b>:</p>
+<p style="text-align:center" class="mono" dir="ltr">h(n) ≤ h*(n) for all n</p>
+<p>حيث h*(n) هي التكلفة الحقيقية من n لأقرب هدف. يعني الـ heuristic <b>عمرها ما تبالغ</b> — بتفضل متفائلة (optimistic).</p>
+<h3>Consistency (شرط أقوى)</h3>
+<p style="text-align:center" class="mono" dir="ltr">h(n) ≤ c(n, a, n′) + h(n′)</p>
+<p>يعني الـ heuristic عمرها ما تبالغ في تكلفة خطوة واحدة. والعلاقة بينهم:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>العلاقة</th><th>صح؟</th></tr></thead><tbody><tr><th class="txt">كل consistent heuristic هي admissible</th><td class="txt">أيوه</td></tr><tr><th class="txt">كل admissible heuristic هي consistent</th><td class="txt">لأ — معظمهم بس، مش كلهم</td></tr></tbody></table></div><p class="tbl-cap">ده نص السلايد: «All consistent heuristics are admissible. Most (but not all) admissible heuristics are also consistent.»</p><div class="sec-foot"><button class="mark" data-mark="l3-opt" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-example"><div class="sec-head"><span class="sec-num">08</span><h2>مثال admissible و consistent بالأرقام</h2></div>
+<p>ده مثال السلايد: ثلاث حالات وثلاث حواف موجهة، A هي البداية و G هي الهدف، وفيه heuristics اثنين (Ⅰ و Ⅱ).</p>
+<p>الحواف: <b>A→B = 2</b> · <b>A→G = 6</b> · <b>B→G = 3</b>. يعني التكلفة الحقيقية: h*(A) = 5 (عبر B)، h*(B) = 3.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الاختبار</th><th>Heuristic Ⅰ</th><th>Heuristic Ⅱ</th></tr></thead><tbody><tr><th class="txt">القيم</th><td class="txt">h(A)=4 · h(B)=1</td><td class="txt">h(A)=5 · h(B)=4</td></tr><tr><th class="txt">Admissible؟</th><td class="txt"><b>أيوه</b>: 4 ≤ 5 و 1 ≤ 3</td><td class="txt"><b>لأ</b>: h(B)=4 أكبر من h*(B)=3</td></tr><tr><th class="txt">Consistent؟</th><td class="txt"><b>لأ</b>: h(A)=4 و c(A,B)+h(B) = 2+1 = 3، فـ 4 ≤ 3 غلط</td><td class="txt"><b>لأ</b>: h(A)=5 و c(A,G)+h(G) = 6+0 = 6 (تمام)، لكن h(B)=4 و c(B,G)+0 = 3 → 4 ≤ 3 غلط</td></tr></tbody></table></div><p class="tbl-cap">ده حل السلايد نفسه. الفكرة: admissible أسهل في التحقيق من consistent، والاتنين بيتحسبوا بنفس الطريقة: حط الأرقام في المتباينة.</p><div class="tip" data-label="إزاي تحل سؤال زي ده في الورقة"><p>1) اكتب h* لكل عقدة (أرخص طريق حقيقي للهدف). 2) قارن h بـ h*. 3) لو عايز تختبر consistency، اختبر كل حافة: h(n) ≤ cost + h(n').</p></div><div class="sec-foot"><button class="mark" data-mark="l3-example" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-compare"><div class="sec-head"><span class="sec-num">09</span><h2>مقارنة الثلاثة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخوارزمية</th><th>f(n)</th><th>Complete</th><th>Optimal</th><th>بتعتمد على</th></tr></thead><tbody><tr><th class="txt"><span class="en">Greedy best-first</span></th><td class="txt">h(n)</td><td class="txt">لا</td><td class="txt">لا</td><td class="txt">التقدير للهدف بس</td></tr><tr><th class="txt"><span class="en">A*</span></th><td class="txt">g(n) + h(n)</td><td class="txt">أيوه</td><td class="txt">أيوه لو h admissible</td><td class="txt">التكلفة + التقدير</td></tr><tr><th class="txt"><span class="en">UCS</span> (محاضرة 2)</th><td class="txt">g(n)</td><td class="txt">أيوه</td><td class="txt">أيوه</td><td class="txt">التكلفة بس</td></tr></tbody></table></div><p class="tbl-cap">لاحظ إن A* بيبقى UCS لو حطيت h = 0، وبيبقى greedy لو حطيت g = 0.</p><div class="sec-foot"><button class="mark" data-mark="l3-compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-recap"><div class="sec-head"><span class="sec-num">10</span><h2>ملخص المحاضرة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>السؤال</th><th>الإجابة</th></tr></thead><tbody><tr><th class="txt">يعني إيه heuristic؟</th><td class="txt">تقدير تكلفة أرخص طريق من n للهدف · موجبة · h(goal) = 0</td></tr><tr><th class="txt">Greedy بيحسب إيه؟</th><td class="txt">f = h بس · سريع لكن مش كامل ومش أمثل</td></tr><tr><th class="txt">A* بيحسب إيه؟</th><td class="txt">f = g + h · كامل وأمثل لو h admissible</td></tr><tr><th class="txt">إمتى A* بيقف؟</th><td class="txt">لما يسحب الهدف من الـ frontier مش لما يضيفه</td></tr><tr><th class="txt">admissible؟</th><td class="txt">h(n) ≤ h*(n) · عمرها ما تبالغ</td></tr><tr><th class="txt">consistent؟</th><td class="txt">h(n) ≤ c(n,a,n') + h(n') · أقوى من admissible</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l3-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l3-qa"><div class="sec-head"><span class="sec-num">11</span><h2>أسئلة الامتحان بإجاباتها</h2></div><p class="mini">15 سؤال: تعريفات A* والـ heuristics وأمثلة السلايد.</p><details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Informed search is also known as:</span><span class="ask" dir="rtl"><b>المقصود:</b> الاسم التاني لنفس النوع من البحث.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Blind search</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Heuristic search</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Exhaustive search</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Brute force search</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ informed search = <b>heuristic search</b>. الأسماء التانية (blind، exhaustive، brute force) كلها للـ uninformed.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">The heuristic function h(n) is defined as:</span><span class="ask" dir="rtl"><b>المقصود:</b> ده تعريف السلايد بالحرف.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The cost of the path from the start to node n</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The estimated cost of the cheapest path from n to a goal</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The number of successors of node n</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The depth of node n in the search tree</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>h(n)</b> = التقدير بتاع تكلفة أرخص طريق من الحالة عند n للهدف. اللي من البداية لـ n ده <b>g(n)</b>.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">Which constraint must a heuristic function satisfy at a goal node?</span><span class="ask" dir="rtl"><b>المقصود:</b> شرط واحد بس على الـ heuristic في السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">h(goal) = 1</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">h(goal) = 0</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">h(goal) = g(goal)</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">h(goal) = h*(goal)</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: «if n is a goal node, then <b>h(n) = 0</b>». لو مش كده، الـ A* ممكن يفضل يدوّر بعد ما يوصل.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Greedy best-first search evaluates nodes using:</span><span class="ask" dir="rtl"><b>المقصود:</b> الـ greedy بيحسب إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">f(n) = g(n)</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">f(n) = h(n)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">f(n) = g(n) + h(n)</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">f(n) = g(n) − h(n)</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>f(n) = h(n)</b> بس: بيوسّع اللي شكله أقرب للهدف، من غير ما يحسب التكلفة اللي دفعها.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">Greedy best-first search is:</span><span class="ask" dir="rtl"><b>المقصود:</b> خصائصها زي ما السلايد بيقول.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Complete and optimal</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Complete but not optimal</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Optimal but not complete</span></li><li class="opt right"><span class="ltr">D</span><span dir="ltr">Neither complete nor optimal</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p>السلايد: مش أمثل (الطريق بتاعها أطول بـ 32 كم في مثال Romania)، ومش كامل (بتلف في دايرة زي Iasi → Neamt → Iasi).</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">A* search combines:</span><span class="ask" dir="rtl"><b>المقصود:</b> مين الاتنين اللي A* بياخد من كل واحد حاجة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">uniform-cost and breadth-first search</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">greedy search and iterative deepening</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">breadth-first search and iterative deepening</span></li><li class="opt right"><span class="ltr">D</span><span dir="ltr">uniform-cost and greedy search</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p>A* = <b>uniform-cost</b> (بيرتب بـ g) + <b>greedy</b> (بيرتب بـ h)، والنتيجة f = g + h.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">In A*, the algorithm terminates when:</span><span class="ask" dir="rtl"><b>المقصود:</b> نقطة دقيقة في السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A goal node is generated</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">A goal node is enqueued</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">A goal node is dequeued</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The frontier becomes empty</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>A* بيقف لما <b>يسحب</b> الهدف من الـ frontier. لو وقف وقت الإضافة، ممكن يختار طريق أغلى.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">A heuristic h is admissible if:</span><span class="ask" dir="rtl"><b>المقصود:</b> ده تعريف admissible.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">h(n) ≥ h*(n) for all n</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">h(n) ≤ h*(n) for all n</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">h(n) = h*(n) for all n</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">h(n) ≤ c(n,a,n')</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>h(n) ≤ h*(n)</b>: الـ heuristic عمرها ما تبالغ في التكلفة الحقيقية — بتفضل متفائلة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">A heuristic h is consistent if:</span><span class="ask" dir="rtl"><b>المقصود:</b> ده تعريف consistency.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">h(n) ≤ h*(n)</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">h(n) ≤ c(n, a, n′) + h(n′)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">h(n) ≥ c(n, a, n′) + h(n′)</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">h(n) = 0 for all n</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>h(n) ≤ c(n,a,n') + h(n')</b> لكل حافة: الـ heuristic عمرها ما تبالغ في تكلفة خطوة واحدة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Which statement about admissible and consistent heuristics is correct?</span><span class="ask" dir="rtl"><b>المقصود:</b> العلاقة بين الشرطين.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">All admissible heuristics are consistent</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">All consistent heuristics are admissible</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The two conditions are identical</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A heuristic can be neither</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: كل <b>consistent</b> هي <b>admissible</b>، لكن مش كل admissible هي consistent.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">In the 8-puzzle, h1 = number of misplaced tiles and h2 = sum of Manhattan distances. Which statement is true?</span><span class="ask" dir="rtl"><b>المقصود:</b> الاتنين بيتقاسوا على نفس اللوحة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Only h1 is a valid heuristic</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Only h2 is a valid heuristic</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Both are valid heuristics</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Neither is admissible</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>الاتنين <b>admissible</b>، وكل واحدة عمرها ما تبالغ. h2 أقرب للحقيقة، فبتوجّه البحث أحسن من h1.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Best-first search expands the node with:</span><span class="ask" dir="rtl"><b>المقصود:</b> القاعدة الأساسية للإطار العام.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The greatest depth</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The lowest evaluation function f(n)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The highest heuristic value</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The fewest successors</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الإطار العام: العقدة اللي عندها <b>أقل f(n)</b> بتتوسّع الأول، وأي best-first لازم تحط h(n) جوه f(n).</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">A* search is complete and optimal:</span><span class="ask" dir="rtl"><b>المقصود:</b> بشرط واحد على الـ heuristic.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Always, with any heuristic</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">With an admissible heuristic</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only if h(n) = 0</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Only if all step costs are equal</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>A* أمثل <b>لو الـ h admissible</b>. لو الـ h بتقدّر أعلى من الحقيقة (زي مثال السلايد)، ممكن يطلع طريق مش أمثل.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">Which of these is a heuristic used in the lecture for the 8-puzzle?</span><span class="ask" dir="rtl"><b>المقصود:</b> من أمثلة السلايد على الـ heuristics.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Number of inversions</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Number of misplaced tiles</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Depth of the blank tile</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Number of moves made so far</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد بيذكر <b>عدد القطع في مكان غلط</b> (= 6) و<b>مجموع مسافات القطع</b> (= 13).</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">In the Romania map example, greedy best-first search found a path that was:</span><span class="ask" dir="rtl"><b>المقصود:</b> النتيجة اللي السلايد بيذكرها بالأرقام.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Optimal</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">32 km longer than the optimal path</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Shorter than the optimal path</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Impossible to find</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الطريق عبر Sibiu و Fagaras كان <b>أطول بـ 32 كم</b> من طريق Rimnicu Vilcea و Pitesti. وده بالظبط اللي بيخلي greedy مش أمثل.</p></div></details><div class="sec-foot"><button class="mark" data-mark="l3-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><div class="foot"><p><b>المصدر:</b> سلايدز الدكتور للمحاضرة (محاضرة 3 · Informed Search) · 15 سؤال اختيار من متعدد بإجاباتهم.</p><div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div></div></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=3d4dbbf1"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

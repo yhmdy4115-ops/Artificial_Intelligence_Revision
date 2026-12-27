@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 6 · Local Search والـ Genetic Algorithms | مراجعة AI</title>
+<meta name="description" content="شرح محاضرة 6 من سلايدز الدكتور: Hill climbing ومشاكله، والـ Genetic Algorithms بمفاهيمها وعملياتها ومثال محلول.">
+<link rel="stylesheet" href="assets/style.css?v=76634056">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('aifinal.v1.en');}catch(e){}var t=localStorage.getItem('aifinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('aifinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-6">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">AI</span>
+    <span class="bt"><b>مراجعة AI</b><span>ARTIFICIAL INTELLIGENCE · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (A*، resolution، KNN)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div><div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · مقدمة</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Uninformed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · Informed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · Adversarial</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link active" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 6 · Local و GA</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Logic</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 8 · Learning</span><span class="tag">15 MCQ</span></a>
+</div><div class="nav-group"><p class="gl">المراجعة</p>
+<a class="nav-link" href="review.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">بنك الأسئلة</span><span class="tag">105</span></a>
+<a class="nav-link" href="essays.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">المقالية محلولة</span><span class="tag">6</span></a>
+<a class="nav-link" href="past-papers.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">امتحانات سابقة</span><span class="tag">حل</span></a>
+<a class="nav-link" href="final.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">خطة</span></a>
+</div><div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l6-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l6-what">إيه اللي بيميّز البحث المحلي</a>
+<a href="#l6-hill">Hill Climbing</a>
+<a href="#l6-tsp">مثال Hill Climbing على TSP</a>
+<a href="#l6-stuck">ليه بيتعلّق: Local maxima و Plateau</a>
+<a href="#l6-queens">مثال الـ 8 Queens</a>
+<a href="#l6-variants">أنواع Hill Climbing</a>
+<a href="#l6-ga">الـ Genetic Algorithms: الفكرة</a>
+<a href="#l6-terms">المصطلحات: individual و chromosome و gene</a>
+<a href="#l6-ops">العمليات الثلاثة: selection و crossover و mutation</a>
+<a href="#l6-cycle">دورة الـ GA كاملة</a>
+<a href="#l6-recap">ملخص المحاضرة</a>
+<a href="#l6-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. نهى (المحاضرات 1، 2، 3، 4، 6، 7، 8) وامتحانات السنوات السابقة.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content"><div class="hero" id="top"><span class="eyebrow">LOCAL SEARCH · GA</span><h1>Local Search والـ Genetic Algorithms</h1><p class="lead">البحث المحلي مش بيهتم بالطريق، بيهتم بالحالة النهائية: <span class="en">Hill climbing</span> بيطلع لأعلى جار، والـ <span class="en">Genetic Algorithms</span> بتشتغل على مجموعة حلول مرة واحدة بـ selection و crossover و mutation.</p><div class="chips"><span class="chip">Hill climbing</span><span class="chip t">GA</span><span class="chip v">15 MCQ</span></div><div class="pbar" data-pagebar="lecture-6"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div><section class="sec" id="l6-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2></div>
+<p>أسئلة المحاضرة دي بتيجي من حاجتين: <b>مفاهيم الـ GA</b> (مين بيعمل إيه: selection ولا crossover ولا mutation)، و<b>مشاكل الـ hill climbing</b>. في ورقة 2024 كان منها سؤالين على الأقل في الاختياري.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>اللي بيتسأل</th><th>شكله في الورقة</th></tr></thead><tbody><tr><th class="txt">Roulette wheel</th><td class="txt">«Roulette Wheel algorithm is used to perform the …… operation» → selection</td></tr><tr><th class="txt">Mutation vs Crossover</th><td class="txt">«…… introduces random changes in genetic material» → Mutation · «…… combines material from two parents» → Crossover</td></tr><tr><th class="txt">Hill climbing stuck</th><td class="txt">«Hill-Climbing often gets stuck for: local maxima / shoulders / plateaux» → All of the mentioned</td></tr><tr><th class="txt">تعريفات</th><td class="txt">individual · population · chromosome · gene · allele · fitness</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l6-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-what"><div class="sec-head"><span class="sec-num">02</span><h2>إيه اللي بيميّز البحث المحلي</h2></div>
+<p>في مشاكل كتير، <b>الطريق للهدف مش مهم</b> — الحالة النهائية نفسها هي الحل. مثال السلايد: في الـ 8 queens، المهم الترتيب النهائي للملكات مش ترتيب إضافتهم.</p>
+<p>البحث المحلي بيشتغل على <b>عقدة حالية واحدة</b> (مش مسارات كتير)، وبيتحرك بس لجيرانها، ومش بيحتفظ بالمسارات.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الميزة</th><th>معناها</th></tr></thead><tbody><tr><th class="txt">ذاكرة قليلة جدًا</th><td class="txt">بيحتفظ بحالة واحدة بس + قيمتها</td></tr><tr><th class="txt">بيشتغل في مساحات كبيرة أو لانهائية</th><td class="txt">اللي الخوارزميات المنهجية مش بتنفع فيها</td></tr></tbody></table></div>
+<p>وعشان كده هو مناسب لمشاكل <b>التحسين (optimization)</b>: بتدوّر على أفضل حالة حسب دالة هدف، لكن مفيش <b>goal test</b> ولا <b>path cost</b>.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المصطلح</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Complete local search</span></th><td class="txt">دايمًا بيلاقي هدف لو فيه هدف</td></tr><tr><th class="txt"><span class="en">Optimal local search</span></th><td class="txt">دايمًا بيلاقي الحد الأقصى/الأدنى العام (global)</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l6-what" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-hill"><div class="sec-head"><span class="sec-num">03</span><h2>Hill Climbing</h2></div>
+<p><b>الفكرة في سطر:</b> ابدأ من أي مكان، وكل مرة اتحرك لأفضل جار. لو مفيش جار أحسن من الحالة الحالية، اقف.</p>
+<pre dir="ltr" class="mono">Start wherever
+Repeat: move to the best neighbouring state
+If no neighbours better than current, quit</pre>
+<p>بيوقف لما يوصل لـ «قمة» مفيش جار أعلى منها. وبنيته بسيطة: محتاج يسجّل <b>الحالة وقيمة دالة الهدف</b> بس.</p>
+<div class="warn" data-label="حدوده"><p>Hill climbing <b>مش بينظر أبعد من الجيران المباشرين</b>، و<b>جشع (greedy)</b>، و<b>مش أمثل</b>. مش ضمان إنه يوصل للقمة العامة.</div><div class="sec-foot"><button class="mark" data-mark="l6-hill" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-tsp"><div class="sec-head"><span class="sec-num">04</span><h2>مثال Hill Climbing على TSP</h2></div>
+<p>مشكلة البائع المتجول: أقصر طريق يلف على N مدينة، وكل مدينة تتزار مرة واحدة.</p>
+<p>الحل بيتمثل بترتيب المدن. السلايد بيبدأ بحل مبدئي:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الحل</th><th>التكلفة</th></tr></thead><tbody><tr><th class="txt">الحل الحالي: 1-4-3-2</th><td class="txt">22</td></tr><tr><th class="txt">جار 1: 4-1-3-2</th><td class="txt"><b>16</b> ← الأفضل</td></tr><tr><th class="txt">جار 2: 1-3-4-2</th><td class="txt">19</td></tr><tr><th class="txt">جار 3: 1-4-2-3</th><td class="txt">23</td></tr></tbody></table></div><p class="tbl-cap">بعد المقارنة، الحالة الحالية بقت <b>4-1-3-2</b> (تكلفة 16)، ونكرر من عندها.</p><div class="tip" data-label="إزاي تولّد الجيران"><p>في TSP الجيران بيتولّدوا بتبديل مكان مدينتين في الترتيب. في الـ 8 queens الجيران بيتولّدوا بتحريك ملكة داخل عمودها.</p></div><div class="sec-foot"><button class="mark" data-mark="l6-tsp" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-stuck"><div class="sec-head"><span class="sec-num">05</span><h2>ليه بيتعلّق: Local maxima و Plateau</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>السبب</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Local maximum</span></th><td class="txt">قمة أعلى من كل جيرانها، لكن أقل من القمة العامة (global)</td></tr><tr><th class="txt"><span class="en">Plateau</span></th><td class="txt">منطقة مستوية: ممكن تكون قمة محلية مستوية مفيش منها طلعة، أو shoulder ممكن التقدم منه</td></tr></tbody></table></div>
+<p>ولما بيقف في واحدة منهم، مفيش تحسين — وده اللي بيخلي hill climbing مش كامل ولا أمثل.</p><div class="sec-foot"><button class="mark" data-mark="l6-stuck" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-queens"><div class="sec-head"><span class="sec-num">06</span><h2>مثال الـ 8 Queens</h2></div>
+<p>الهدف: n ملكات على الرقعة من غير تعارض (مفيش ملكة بتهدد التانية).</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>العنصر</th><th>التعريف</th></tr></thead><tbody><tr><th class="txt">States</th><td class="txt">n ملكات على الرقعة، ملكة في كل عمود</td></tr><tr><th class="txt">Actions</th><td class="txt">تحريك ملكة داخل عمودها</td></tr><tr><th class="txt">Heuristic</th><td class="txt"><b>عدد التعارضات</b> (conflicts) — وبنحاول نقلّله</td></tr></tbody></table></div>
+<p>السلايد بيحط مثالين: حالة فيها h = 17 وأفضل جار ليها h = 12، وحالة تانية (local minimum) فيها h = 1 وكل الجيران أسوأ. التانية دي بالظبط اللي hill climbing بيقف عندها وهو مش حل.</p><div class="sec-foot"><button class="mark" data-mark="l6-queens" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-variants"><div class="sec-head"><span class="sec-num">07</span><h2>أنواع Hill Climbing</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>بيعمل إيه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Stochastic hill climbing</span></th><td class="txt">بيختار <b>عشوائيًا</b> من بين الحركات اللي بتحسّن الوضع</td></tr><tr><th class="txt"><span class="en">First-choice hill climbing</span></th><td class="txt">بيولّد جيران عشوائيًا لحد ما يلاقي واحد أحسن من الحالة الحالية</td></tr><tr><th class="txt"><span class="en">Random-restart hill climbing</span></th><td class="txt">لما يتعلّق، بيبدأ من حالة ابتدائية جديدة — «لو مش نجحت أول مرة، جرّب تاني»</td></tr></tbody></table></div><p class="tbl-cap">الفرق بينهم في «إزاي يختار الجار» و«إيه يعمل لما يتعلّق».</p><div class="sec-foot"><button class="mark" data-mark="l6-variants" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-ga"><div class="sec-head"><span class="sec-num">08</span><h2>الـ Genetic Algorithms: الفكرة</h2></div>
+<p>الـ GA موديل حسابي مبسّط للتطور البيولوجي، بيستخدم مفهومين: <b>الانتخاب الطبيعي</b> و<b>الوراثة</b>. طوّره <b>John Holland</b> في الستينيات.</p>
+<p>وبينفع للمشاكل الصعبة اللي معلوماتنا عن مساحة بحثها قليلة. الفكرة: أي تصميم (individual) بيحارب للبقاء جوه مجموعة (population)، واللي بيبقى هو <b>الأصلح (fittest)</b>، واللياقة بتتقاس بدالة الهدف (fitness function).</p>
+<p>الخوارزمية بتحتفظ بمجموعة حلول مرشّحة، وبتطوّرها بتطبيق عمليات عشوائية كل جيل (generation).</p>
+<div class="tip" data-label="الـ GA كـ hill climbing قوي"><p>السلايد بيوصفه كده: «a powerful form of hill climbing that maintains multiple solutions, eliminates the unpromising, and improves good solutions». في الأول الحلول متفرقة في الفراغ، وبعد كام جيل بتتجمّع في المناطق اللي جودتها أعلى.</p></div><div class="sec-foot"><button class="mark" data-mark="l6-ga" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-terms"><div class="sec-head"><span class="sec-num">09</span><h2>المصطلحات: individual و chromosome و gene</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>المصطلح</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Individual</span></th><td class="txt">حل محتمل للمشكلة، غالبًا بيتمثل كسلسلة بتات (bit string)</td></tr><tr><th class="txt"><span class="en">Population</span></th><td class="txt">مجموعة الأفراد · وحجمها عادة ثابت</td></tr><tr><th class="txt"><span class="en">Chromosome</span></th><td class="txt">اللي بيمثل الحل، غالبًا سلسلة 0 و 1</td></tr><tr><th class="txt"><span class="en">Gene</span></th><td class="txt">موقع بت واحد في الفرد</td></tr><tr><th class="txt"><span class="en">Allele</span></th><td class="txt">قيمة الجين (0 أو 1 لو بتات)</td></tr><tr><th class="txt"><span class="en">Fitness function</span></th><td class="txt">مقياس لياقة الفرد — مدى ملاءمته للبقاء</td></tr></tbody></table></div><p class="tbl-cap">أسئلة التعريفات دي بتيجي كاختياري، والفرق بين gene و allele هو اللي بيتلخبط: gene = المكان، allele = القيمة.</p><div class="sec-foot"><button class="mark" data-mark="l6-terms" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-ops"><div class="sec-head"><span class="sec-num">10</span><h2>العمليات الثلاثة: selection و crossover و mutation</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>بتعمل إيه</th><th>ملاحظات السلايد</th></tr></thead><tbody><tr><th class="txt"><span class="en">Selection</span></th><td class="txt">اختيار أفراد معيّنين كآباء ينتجوا نسل</td><td class="txt">بتعتمد على الـ fitness · أشهر طريقة: <b>Roulette wheel</b> · نسبة اللياقة = لياقة الفرد ÷ مجموع لياقة المجموعة</td></tr><tr><th class="txt"><span class="en">Crossover (Recombination)</span></th><td class="txt">تفكيك حلّين وخلط أجزائهم لتكوين حلول جديدة</td><td class="txt">بيختار نقطة قطع عشوائية ويبدّل الأجزاء · لو مفيش crossover بيحصل <b>cloning</b></td></tr><tr><th class="txt"><span class="en">Mutation</span></th><td class="txt">تغيير عشوائي في الجين</td><td class="txt">بيقلب جين عشوائي · احتماله صغير جدًا · وظيفته إنه يمنع الوقوع في local optimum</td></tr></tbody></table></div>
+<p>و<b>Elitism</b> عملية زيادة: بننسخ أفضل كروموسوم (أو كام واحد) للمجموعة الجديدة قبل ما نعمل crossover و mutation، عشان نضمن إننا مش هنخسر أفضل حل وصلناله.</p>
+<div class="warn" data-label="الغلطة اللي بتتكرر"><p>الـ <b>selection</b> بتختار <b>مين</b> يتزوّج، الـ <b>crossover</b> بيخلط المادة الوراثية، والـ <b>mutation</b> بيغيّر جين. Roulette wheel = selection، مش crossover.</p></div><div class="sec-foot"><button class="mark" data-mark="l6-ops" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-cycle"><div class="sec-head"><span class="sec-num">11</span><h2>دورة الـ GA كاملة</h2></div>
+<p>مكونات أي GA حسب السلايد:</p>
+<ol>
+<li>التمثيل (encoding): gene و chromosome.</li>
+<li>التهيئة (initialization).</li>
+<li>اختيار الآباء (selection).</li>
+<li>العمليات الوراثية (mutation و recombination).</li>
+<li>دالة التقييم (fitness).</li>
+<li>شرط التوقف (termination).</li>
+</ol>
+<h3>مثال السلايد: f(x) = 15x − x²</h3>
+<p>المطلوب أكبر قيمة للدالة، و x من 0 لـ 15 وعدد صحيح. فعدد الجينات 4 (لأن 15 بيتكتب بـ 4 بتات). والسلايد بيحط: حجم المجموعة 6، احتمال crossover = 0.7، احتمال mutation = 0.001، ودالة اللياقة هي f(x) نفسها.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>شرط التوقف</th><th>معناه</th></tr></thead><tbody><tr><th class="txt">عدد أجيال أو وقت محدد</th><td class="txt">خلص الوقت المخصص</td></tr><tr><th class="txt">وصلنا لحل مُرضي</th><td class="txt">الجودة كفاية</td></tr><tr><th class="txt">مفيش تحسّن لعدد أجيال محدد</th><td class="txt">الخوارزمية استقرت</td></tr></tbody></table></div>
+<h3>التمثيل في المشكلتين</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المشكلة</th><th>التمثيل</th><th>الـ crossover</th><th>الـ mutation</th></tr></thead><tbody><tr><th class="txt"><span class="en">8 Queens</span></th><td class="txt">تبديل (permutation) للأرقام 1..8</td><td class="txt">نقطة قطع عشوائية، ننسخ الجزء الأول، ونكمّل بقيم الأب التاني</td><td class="txt">تبديل قيم موقعين عشوائيين</td></tr><tr><th class="txt"><span class="en">TSP</span></th><td class="txt">متجه ترتيب المدن (permutation)</td><td class="txt">نأخد مقطع من أب ونحافظ على ترتيب باقي المدن من الأب التاني</td><td class="txt">عكس المقطع بين نقطتين عشوائيتين</td></tr></tbody></table></div><p class="tbl-cap">مثال السلايد في TSP: p1 = (1 2 3 4 5 6 7 8 9) و p2 = (4 5 2 1 8 7 6 9 3) → o1 = (2 1 8 4 5 6 7 9 3). لاحظ إن المقطع 4 5 6 7 فضل في مكانه، والباقي اتاخد بترتيبه من الأب التاني.</p><div class="sec-foot"><button class="mark" data-mark="l6-cycle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-recap"><div class="sec-head"><span class="sec-num">12</span><h2>ملخص المحاضرة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>السؤال</th><th>الإجابة</th></tr></thead><tbody><tr><th class="txt">Hill climbing بيعمل إيه؟</th><td class="txt">بيتحرك لأفضل جار لحد ما مفيش جار أحسن</td></tr><tr><th class="txt">بيتعلّق ليه؟</th><td class="txt">local maximum · plateau (و shoulder)</td></tr><tr><th class="txt">GA مبني على إيه؟</th><td class="txt">الانتخاب الطبيعي والوراثة · Holland في الستينيات</td></tr><tr><th class="txt">Roulette wheel؟</th><td class="txt">طريقة selection</td></tr><tr><th class="txt">Mutation بتعمل إيه؟</th><td class="txt">تقلب جين عشوائي · بتمنع الوقوع في local optimum</td></tr><tr><th class="txt">Elitism؟</th><td class="txt">بتنقل أفضل كروموسوم للمجموعة الجديدة</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l6-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l6-qa"><div class="sec-head"><span class="sec-num">13</span><h2>أسئلة الامتحان بإجاباتها</h2></div><p class="mini">15 سؤال على hill climbing ومفاهيم الـ GA وعملياته.</p><details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Hill-climbing search terminates when:</span><span class="ask" dir="rtl"><b>المقصود:</b> امتى الخوارزمية بتقف؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">It reaches a leaf node</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">It reaches a peak where no neighbour has a higher value</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The frontier becomes empty</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It reaches the maximum depth</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بيوقف عند «قمة» مفيش جار أحسن منها — ودي بالظبط المشكلة، لأنها ممكن تكون قمة محلية مش عامة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Hill-climbing approach often gets stuck for:</span><span class="ask" dir="rtl"><b>المقصود:</b> التلاتة كلهم أسباب في السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Local maxima or minima</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Shoulders</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Plateaux</span></li><li class="opt right"><span class="ltr">D</span><span dir="ltr">All of the mentioned</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p>السلايد بيذكر <b>local maxima</b> و<b>plateau</b> (ومنه الـ shoulder). عشان كده الاختيار «كل ما سبق» صح، وده كان سؤال في ورقة 2024.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">In genetic algorithms, the Roulette Wheel algorithm is used to perform the ………… operation.</span><span class="ask" dir="rtl"><b>المقصود:</b> الـ roulette wheel بتعمل إيه بالظبط؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">encoding</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">selection</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">evaluation</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">crossover</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Selection</b>: بتختار الآباء بنسبة لياقتهم لمجموع لياقة المجموعة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">……… is the genetic operator that introduces random changes in an individual's genetic material.</span><span class="ask" dir="rtl"><b>المقصود:</b> مين اللي بيغيّر جين عشوائي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Mutation</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Crossover</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Elitism</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Selection</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Mutation</b> بتقلب جين عشوائي، واحتمالها صغير جدًا، ووظيفتها منع الوقوع في local optimum.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">……… is the genetic operator which combines genetic material from two parents to create offspring.</span><span class="ask" dir="rtl"><b>المقصود:</b> مين اللي بيجمع من أب وأم؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Mutation</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Cross-over</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Encoding</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Selection</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Crossover</b>: بياخد أجزاء من حلّين ويعمل حلول جديدة. لو مفيش crossover بيحصل cloning.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">A plateau in the state-space landscape is:</span><span class="ask" dir="rtl"><b>المقصود:</b> تعريف السلايد للمنطقة المستوية.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A peak higher than the global maximum</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A flat area of the state space with no uphill exit (or a shoulder)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The starting state of the search</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A state with no successors</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Plateau</b>: منطقة مستوية — ممكن تكون قمة محلية مستوية مفيش منها طلعة، أو shoulder ممكن التقدم منه.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">In the 8-queens problem solved by hill climbing, the heuristic value function is:</span><span class="ask" dir="rtl"><b>المقصود:</b> إيه اللي بنحاول نقلّله؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The number of queens on the board</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The number of conflicts (attacking pairs)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The number of empty squares</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The depth of the search</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ heuristic = <b>عدد التعارضات</b>، وبنحاول نقلّله لحد ما يوصل صفر.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">Stochastic hill climbing chooses:</span><span class="ask" dir="rtl"><b>المقصود:</b> الفرق بينه وبين first-choice.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The first better successor found</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">At random from among the uphill moves</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The steepest uphill move always</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A random state and restarts</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Stochastic</b>: بيختار عشوائيًا من بين الحركات اللي بتحسّن. <b>First-choice</b> هو اللي بيولّد لحد ما يلاقي أول واحد أحسن.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">Random-restart hill climbing means:</span><span class="ask" dir="rtl"><b>المقصود:</b> لما يتعلّق، بيعمل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">It restarts the algorithm with the same initial state</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">When stuck, it restarts with a new initial state</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It restarts the objective function</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It removes the plateau</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>لما يتعلّق، بيبدأ من حالة ابتدائية جديدة — «If at first you don't succeed, try, try again».</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Local search algorithms are useful because they:</span><span class="ask" dir="rtl"><b>المقصود:</b> الميزتين اللي السلايد بيذكرهم.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Guarantee the global optimum</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Use very little memory and work in large or infinite state spaces</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Always find a solution if one exists</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Keep all paths explored</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بيستخدموا ذاكرة قليلة جدًا، وبينفعوا في مساحات كبيرة أو لانهائية، لكنهم <b>مش</b> ضامنين الحل الأمثل.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">In genetic algorithms, an "allele" is:</span><span class="ask" dir="rtl"><b>المقصود:</b> الفرق بين gene و allele.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A bit location in an individual</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The value of a gene</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The whole chromosome</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The fitness value</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Gene</b> = الموقع، و<b>allele</b> = القيمة اللي في الموقع ده (0 أو 1 لو بتات).</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Elitism in genetic algorithms:</span><span class="ask" dir="rtl"><b>المقصود:</b> وظيفتها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Removes the worst individuals before selection</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Copies the best chromosome(s) to the new population</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Increases the mutation rate</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Prevents crossover between similar parents</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بنسخ أفضل كروموسوم (أو كام واحد) للمجموعة الجديدة، عشان نضمن إننا مش هنخسر أفضل حل وصلناله.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">Which termination condition is used in genetic algorithms?</span><span class="ask" dir="rtl"><b>المقصود:</b> التلاتة صالحين.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A pre-determined number of generations or time elapsed</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">A satisfactory solution has been achieved</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">No improvement for a pre-determined number of generations</span></li><li class="opt right"><span class="ltr">D</span><span dir="ltr">All of the mentioned</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p>السلايد بيذكر التلاتة مع بعض، فأي سؤال بيجمعهم إجابته «كل ما سبق».</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">Genetic algorithms are best suited for:</span><span class="ask" dir="rtl"><b>المقصود:</b> نوع المشاكل اللي بينفع فيها.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Problems with a known gradient</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Hard problems where little is known about the search space</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Problems with a single solution</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Linear programming only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: بينفع للمشاكل الصعبة اللي معلوماتنا عن مساحة بحثها قليلة، وبيشتغل على مجموعة حلول في نفس الوقت.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">In the TSP example, after evaluating the neighbours of 1-4-3-2 (cost 22), the current state becomes:</span><span class="ask" dir="rtl"><b>المقصود:</b> الأقل تكلفة هو الأفضل.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">1-3-4-2 (19)</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">1-4-2-3 (23)</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">4-1-3-2 (16)</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It stays 1-4-3-2 (22)</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>الجار <b>4-1-3-2</b> تكلفته 16، وهي أقل من 19 و23 ومن الحالة الحالية 22، فبيبقى هو الحالة الجديدة.</p></div></details><div class="sec-foot"><button class="mark" data-mark="l6-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><div class="foot"><p><b>المصدر:</b> سلايدز الدكتور للمحاضرة (محاضرة 6 · Local Search والـ Genetic Algorithms) · 15 سؤال اختيار من متعدد بإجاباتهم.</p><div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div></div></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=3d4dbbf1"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

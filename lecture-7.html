@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 7 · Knowledge-Based Agents | مراجعة AI</title>
+<meta name="description" content="شرح محاضرة 7 من سلايدز الدكتور: الـ KB و TELL و ASK، عالم Wumpus، منطق القضايا، الاستنتاج، والـ Resolution — آخر موضوع في المنهج.">
+<link rel="stylesheet" href="assets/style.css?v=76634056">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('aifinal.v1.en');}catch(e){}var t=localStorage.getItem('aifinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('aifinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-7">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">AI</span>
+    <span class="bt"><b>مراجعة AI</b><span>ARTIFICIAL INTELLIGENCE · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (A*، resolution، KNN)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div><div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · مقدمة</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Uninformed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · Informed</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · Adversarial</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 6 · Local و GA</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link active" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Logic</span><span class="tag">15 MCQ</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 8 · Learning</span><span class="tag">15 MCQ</span></a>
+</div><div class="nav-group"><p class="gl">المراجعة</p>
+<a class="nav-link" href="review.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">بنك الأسئلة</span><span class="tag">105</span></a>
+<a class="nav-link" href="essays.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">المقالية محلولة</span><span class="tag">6</span></a>
+<a class="nav-link" href="past-papers.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">امتحانات سابقة</span><span class="tag">حل</span></a>
+<a class="nav-link" href="final.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">خطة</span></a>
+</div><div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l7-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l7-kb">الـ KB: TELL و ASK و Inference</a>
+<a href="#l7-wumpus">عالم Wumpus</a>
+<a href="#l7-rep">أنواع تمثيل المعرفة</a>
+<a href="#l7-pl">منطق القضايا: syntax و semantics</a>
+<a href="#l7-entail">Models و Entailment</a>
+<a href="#l7-tt">الاستنتاج بجداول الحقيقة</a>
+<a href="#l7-rules">قواعد الاستنتاج</a>
+<a href="#l7-valid">Valid و Satisfiable</a>
+<a href="#l7-chain">الاستنتاج في Wumpus خطوة بخطوة</a>
+<a href="#l7-cnf">CNF: التحويل للصورة الطبيعية</a>
+<a href="#l7-res">خوارزمية الـ Resolution</a>
+<a href="#l7-recap">ملخص المحاضرة</a>
+<a href="#l7-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. نهى (المحاضرات 1، 2، 3، 4، 6، 7، 8) وامتحانات السنوات السابقة.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content"><div class="hero" id="top"><span class="eyebrow">PROPOSITIONAL LOGIC</span><h1>Knowledge-Based Agents</h1><p class="lead">الـ agent اللي بيعرف: <span class="en">TELL</span> و<span class="en">ASK</span> و<span class="en">inference</span>، وعالم <span class="en">Wumpus</span>، وقواعد المنطق من <span class="en">modus ponens</span> لحد <span class="en">resolution</span> — وده آخر موضوع في المحاضرة وآخر حاجة في المنهج.</p><div class="chips"><span class="chip">Resolution</span><span class="chip t">CNF</span><span class="chip v">15 MCQ</span></div><div class="pbar" data-pagebar="lecture-7"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div><section class="sec" id="l7-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2></div>
+<p>المحاضرة دي بتيجي في الورقة <b>سؤال مقالي</b> (تحويل لـ CNF وإثبات بـ resolution)، وكم سؤال اختياري على التعريفات. وهي آخر موضوع في المنهج، فآخر حاجة تذاكرها هي الـ resolution.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>اللي بيتسأل</th><th>شكله في الورقة</th></tr></thead><tbody><tr><th class="txt">CNF + Resolution</th><td class="txt">«Convert the sentences to CNF» و«Show that Q is entailed by KB using the resolution contradiction»</td></tr><tr><th class="txt">TELL / ASK</th><td class="txt">«The operation …… adds a new sentence to the knowledgebase» → Tell</td></tr><tr><th class="txt">Valid / Satisfiable</th><td class="txt">«A sentence is …… if it is true in every possible interpretation» → Valid · «true in no interpretation» → Unsatisfiable</td></tr><tr><th class="txt">KB agent</th><td class="txt">«A knowledge-based agent includes a knowledge base and ……» → an inference system</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l7-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-kb"><div class="sec-head"><span class="sec-num">02</span><h2>الـ KB: TELL و ASK و Inference</h2></div>
+<p><b>Knowledge-based agent:</b> ذكاءه من عملية <b>الاستدلال (reasoning)</b> اللي بتشتغل على تمثيلات داخلية للمعرفة.</p>
+<p><b>Knowledge base (KB):</b> مجموعة جُمل (sentences) بلغة رسمية. وكل جملة مكتوبة بلغة تمثيل معرفة.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>معناها</th></tr></thead><tbody><tr><th class="txt"><span class="en">TELL</span></th><td class="txt">إضافة جملة جديدة للـ KB</td></tr><tr><th class="txt"><span class="en">ASK</span></th><td class="txt">سؤال: إيه اللي المفروض أعمله؟ (استعلام)</td></tr><tr><th class="txt"><span class="en">Inference</span></th><td class="txt">اشتقاق جُمل جديدة من الجُمل الموجودة</td></tr></tbody></table></div>
+<p>مثال السلايد: TELL إن أبو John هو Bob، وTELL إن Jane أخت John، وTELL إن أبو John هو نفس أبو Jane، وبعدها ASK: مين أبو Jane؟</p>
+<p>والـ agent بيتشاف بمستويين: <b>knowledge level</b> (بيعرف إيه، بغض النظر عن التنفيذ) و<b>implementation level</b> (تركيبات البيانات والخوارزميات).</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الـ agent لازم يقدر يعمل إيه</th></tr></thead><tbody><tr><th class="txt">يمثّل الحالات والأفعال</th></tr><tr><th class="txt">يضمّ إدراكات جديدة</th></tr><tr><th class="txt">يحدّث تمثيله الداخلي للعالم</th></tr><tr><th class="txt">يستنتج خصائص مخفية في العالم</th></tr><tr><th class="txt">يستنتج الأفعال المناسبة</th></tr></tbody></table></div><p class="tbl-cap">الخمسة دول من السلايد، وأي سؤال «إيه اللي الـ KB agent لازم يعمله؟» بيتحل منهم.</p><div class="sec-foot"><button class="mark" data-mark="l7-kb" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-wumpus"><div class="sec-head"><span class="sec-num">03</span><h2>عالم Wumpus</h2></div>
+<p>ده العالم اللي المحاضرة بتشرح عليه كل حاجة: كهف فيه وحش (Wumpus) وحفر (pits) وذهب (gold).</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>عنصر الـ PEAS</th><th>التفاصيل</th></tr></thead><tbody><tr><th class="txt">Performance</th><td class="txt">الذهب +1000 · الموت −1000 · −1 لكل خطوة · −10 لاستخدام السهم</td></tr><tr><th class="txt">Environment</th><td class="txt">المربعات المجاورة للوحش «ريحتها» stench · والمجاورة للحف «نسيمها» breeze · والذهب في نفس المربع بيلمع glitter · والسهم بيقتل الوحش لو أنت مواجهه</td></tr><tr><th class="txt">Actuators</th><td class="txt">لف شمال · لف يمين · تقدّم · التقط · ارمِ · أفلت</td></tr><tr><th class="txt">Sensors</th><td class="txt">Stench · Breeze · Glitter · Bump · Scream</td></tr></tbody></table></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>خاصية البيئة</th><th>القيمة</th></tr></thead><tbody><tr><th class="txt">Fully observable</th><td class="txt">لا — إدراك محلي بس</td></tr><tr><th class="txt">Deterministic</th><td class="txt">أيوه — النتايج محددة تمامًا</td></tr><tr><th class="txt">Episodic</th><td class="txt">لا — متسلسلة على مستوى الأفعال</td></tr><tr><th class="txt">Static</th><td class="txt">أيوه — الوحش والحفر مش بيتحركوا</td></tr><tr><th class="txt">Discrete</th><td class="txt">أيوه</td></tr><tr><th class="txt">Single-agent</th><td class="txt">أيوه — الوحش عمليًا جزء من الطبيعة</td></tr></tbody></table></div><p class="tbl-cap">نفس التقسيمة السبعة اللي في محاضرة 1، مطبقة على Wumpus.</p><div class="sec-foot"><button class="mark" data-mark="l7-wumpus" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-rep"><div class="sec-head"><span class="sec-num">04</span><h2>أنواع تمثيل المعرفة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>مثال</th></tr></thead><tbody><tr><th class="txt"><span class="en">Logical representations</span></th><td class="txt">propositional logic · predicate logic</td></tr><tr><th class="txt"><span class="en">Production rules</span></th><td class="txt">قواعد «لو … يبقى …»</td></tr><tr><th class="txt"><span class="en">Semantic networks</span></th><td class="txt">شبكة علاقات بين مفاهيم</td></tr><tr><th class="txt"><span class="en">Frames</span></th><td class="txt">قوالب فيها خصائص كل مفهوم</td></tr></tbody></table></div><p class="tbl-cap">أربعة أنواع في السلايد. المنطق هو اللي الكورس بيكمّل بيه لأنه اللغة اللي بنستنتج بيها.</p><div class="sec-foot"><button class="mark" data-mark="l7-rep" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-pl"><div class="sec-head"><span class="sec-num">05</span><h2>منطق القضايا: syntax و semantics</h2></div>
+<p><b>الـ logic</b> لغة رسمية لتمثيل المعلومات بحيث نقدر نستنتج منها.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المصطلح</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Syntax</span></th><td class="txt">قواعد تكوين الجُمل — إيه اللي جملة صحيحة وإيه اللي لأ</td></tr><tr><th class="txt"><span class="en">Semantics</span></th><td class="txt">معنى الجملة — إمتى تبقى صح في عالم معيّن</td></tr></tbody></table></div>
+<p><b>Propositional logic</b>: كل جملة بتتكون من <b>متغيرات قضية</b> (A, B, P, Q…) و<b>ثوابت منطقية</b> (True, False) و<b>روابط منطقية</b> (¬ ∧ ∨ ⇒ ⇔). وكل متغير بيمثل حقيقة أساسية: «أنا جعان»، «التفاح أحمر».</p>
+<p>وقواعد تكوين الجمل: لو S جملة يبقى ¬S جملة · ولو S1 و S2 جُمل يبقى S1∧S2 و S1∨S2 و S1⇒S2 جُمل.</p>
+<h3>مثال السلايد بالأرقام</h3>
+<p>قيّم <span class="mono" dir="ltr">¬P<sub>1,2</sub> ∧ (P<sub>2,2</sub> ∨ P<sub>3,1</sub>)</span> في الموديل m = {P1,2 = false, P2,2 = false, P3,1 = true}:</p>
+<p class="mono" dir="ltr">true ∧ (false ∨ true) = true ∧ true = <b>true</b></p><div class="sec-foot"><button class="mark" data-mark="l7-pl" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-entail"><div class="sec-head"><span class="sec-num">06</span><h2>Models و Entailment</h2></div>
+<p><b>Model:</b> عالم مرتّب formally، بنقيّم فيه صحة الجُمل. موديل m هو موديل للجملة α لو α صح في m. و<b>M(α)</b> = مجموعة كل موديلات α.</p>
+<p><b>Entailment (الاستلزام):</b> يعني حاجة بتتبع من حاجة.</p>
+<p style="text-align:center" class="mono" dir="ltr">KB ⊨ α</p>
+<p>الـ KB بتستلزم α لو وفقط لو α صح في <b>كل</b> العوالم اللي الـ KB صح فيها. وبالرموز: <b>KB ⊨ α</b> لو وفقط لو <b>M(KB) ⊆ M(α)</b>.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المثال</th><th>صح؟</th></tr></thead><tbody><tr><th class="txt">(x = 0) ⊨ (xy = 0)</th><td class="txt">أيوه</td></tr><tr><th class="txt">(p = true) ⊨ (p ∨ q = true)</th><td class="txt">أيوه</td></tr><tr><th class="txt">(p ∧ q) ⊨ (p ∨ q)</th><td class="txt">أيوه</td></tr></tbody></table></div><p class="tbl-cap">أمثلة السلايد. الفكرة: α أضعف من الـ KB فبتتبع منه.</p><div class="tip" data-label="مثال Wumpus"><p>α1 = «[1,2] آمنة» و KB ⊨ α1، لأن α1 صح في كل موديل الـ KB صح فيه. لكن α2 = «[2,2] آمنة» مش لازمة — فيه موديلات الـ KB صح فيها و α2 مش صح.</p></div><div class="sec-foot"><button class="mark" data-mark="l7-entail" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-tt"><div class="sec-head"><span class="sec-num">07</span><h2>الاستنتاج بجداول الحقيقة</h2></div>
+<p>أبسط طريقة استنتاج: <b>عدّد كل الموديلات</b> واتأكد إن α صح في كل موديل الـ KB صح فيه.</p>
+<p>السلايد بيحسب: للـ Wumpus عندنا 3 اختيارات Boolean (P1,2 · P2,2 · P3,1) → <b>8 موديلات</b>. وبعد ما الـ KB بقت فيها R1…R5، عدد الموديلات بقى <b>2⁷ = 128</b>، منهم <b>3 بس</b> الـ KB صح فيهم.</p>
+<div class="warn" data-label="التكلفة"><p>تعقيد الاستنتاج بجداول الحقيقة <b>2<sup>n</sup></b> — وده اللي بيخليه غير عملي مع n كبير. عشان كده بنستخدم قواعد الاستنتاج.</p></div>
+<h3>مثال السلايد: Mary loves Quincy</h3>
+<p>لو «لو Mary بتحب Pat يبقى بتحب Quincy»، و«لو النهاردة الاتنين يبقى بتحب Pat أو Quincy»، فهل لو النهاردة الاتنين بتحب Quincy؟</p>
+<p class="mono" dir="ltr">p ⇒ q &nbsp;·&nbsp; m ⇒ (p ∨ q) &nbsp;·&nbsp; m ⇒ q ?</p>
+<p>بجدول الحقيقة: في كل تفسير الـ KB صح فيه، m ⇒ q صح. فالـ <b>KB ⊨ m ⇒ q</b>، والإجابة <b>أيوه</b>.</p><div class="sec-foot"><button class="mark" data-mark="l7-tt" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-rules"><div class="sec-head"><span class="sec-num">08</span><h2>قواعد الاستنتاج</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>القاعدة</th><th>شكلها</th><th>معناها</th></tr></thead><tbody><tr><th class="txt"><span class="en">Modus ponens</span></th><td class="txt">α ⇒ β , α ⟹ β</td><td class="txt">لو α بتستلزم β و α صح، يبقى β صح</td></tr><tr><th class="txt"><span class="en">And-elimination</span></th><td class="txt">α ∧ β ⟹ α</td><td class="txt">لو الاتنين صح، يبقى كل واحد فيهم صح</td></tr><tr><th class="txt"><span class="en">Resolution</span></th><td class="txt">A ∨ B , ¬A ∨ C ⟹ B ∨ C</td><td class="txt">بنشيل المتغير المتضاد من الجملتين ونجمع الباقي</td></tr></tbody></table></div><p class="tbl-cap">دي القواعد اللي بتبني عليها الـ resolution. لاحظ إن كل قاعدة بتاخد جُمل صح وبتطلّع جملة صح — مفيش «تخمين».</p><div class="sec-foot"><button class="mark" data-mark="l7-rules" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-valid"><div class="sec-head"><span class="sec-num">09</span><h2>Valid و Satisfiable</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>المصطلح</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Valid</span></th><td class="txt">صح في <b>كل</b> تفسير ممكن</td></tr><tr><th class="txt"><span class="en">Satisfiable</span></th><td class="txt">صح في <b>بعض</b> التفسيرات</td></tr><tr><th class="txt"><span class="en">Unsatisfiable</span></th><td class="txt">مش صح في <b>أي</b> تفسير</td></tr></tbody></table></div><p class="tbl-cap">أسئلة الورقة بتسأل التعريفات دي بالحرف، وبتديك جدول حقيقة تختار منه.</p><div class="sec-foot"><button class="mark" data-mark="l7-valid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-chain"><div class="sec-head"><span class="sec-num">10</span><h2>الاستنتاج في Wumpus خطوة بخطوة</h2></div>
+<p>ده المثال المهم في المحاضرة: الـ KB فيها</p>
+<p class="mono" dir="ltr">R1: ¬P1,1 · R2: B1,1 ⇔ (P1,2 ∨ P2,1) · R3: B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1) · R4: ¬B1,1 · R5: B2,1</p>
+<p>والمطلوب إثبات <span class="mono" dir="ltr">¬P1,2</span>. الخطوات:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخطوة</th><th>القاعدة</th><th>الناتج</th></tr></thead><tbody><tr><th class="txt">1</th><td class="txt">Biconditional elimination على R2</td><td class="txt">R6: (B1,1 ⇒ (P1,2 ∨ P2,1)) ∧ ((P1,2 ∨ P2,1) ⇒ B1,1)</td></tr><tr><th class="txt">2</th><td class="txt">And-elimination على R6</td><td class="txt">R7: (P1,2 ∨ P2,1) ⇒ B1,1</td></tr><tr><th class="txt">3</th><td class="txt">Contraposition على R7</td><td class="txt">R8: ¬B1,1 ⇒ ¬(P1,2 ∨ P2,1)</td></tr><tr><th class="txt">4</th><td class="txt">Modus ponens بين R8 و R4</td><td class="txt">R9: ¬(P1,2 ∨ P2,1)</td></tr><tr><th class="txt">5</th><td class="txt">De Morgan على R9</td><td class="txt">R10: ¬P1,2 ∧ ¬P2,1</td></tr></tbody></table></div><p class="tbl-cap">النتيجة: مفيش حفرة في [1,2] ولا في [2,1]. وده بالظبط اللي الـ agent محتاجه عشان يتحرك بأمان.</p><div class="sec-foot"><button class="mark" data-mark="l7-chain" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-cnf"><div class="sec-head"><span class="sec-num">11</span><h2>CNF: التحويل للصورة الطبيعية</h2></div>
+<p><b>CNF (Conjunctive Normal Form)</b> = اقتران (AND) لانفصالات (OR) من الـ literals، وكل انفصال اسمه <b>clause</b>.</p>
+<p>مثال السلايد: <span class="mono" dir="ltr">(A ∨ ¬B) ∧ (B ∨ ¬C ∨ ¬D)</span></p>
+<h3>خطوات التحويل الأربعة</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخطوة</th><th>القاعدة</th></tr></thead><tbody><tr><th class="txt">1. شيل الـ ⇔</th><td class="txt">A ⇔ B ≡ (A ⇒ B) ∧ (B ⇒ A)</td></tr><tr><th class="txt">2. شيل الـ ⇒</th><td class="txt">A ⇒ B ≡ ¬A ∨ B</td></tr><tr><th class="txt">3. دخّل الـ ¬ لجوه</th><td class="txt">de Morgan: ¬(A ∧ B) ≡ (¬A ∨ ¬B) · ¬(A ∨ B) ≡ (¬A ∧ ¬B) · ¬¬A ≡ A</td></tr><tr><th class="txt">4. وزّع</th><td class="txt">A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)</td></tr></tbody></table></div><div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span><p>اكتب الخطوات الأربعة بالترتيب، وبعد كل سطر اكتب الـ clause الناتجة برقم. المصحح بيدوّر على الخطوات مش على النتيجة بس.</p></div><div class="sec-foot"><button class="mark" data-mark="l7-cnf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-res"><div class="sec-head"><span class="sec-num">12</span><h2>خوارزمية الـ Resolution</h2></div>
+<p>الفكرة: <b>إثبات بالتناقض</b>. وده الرابط بين الاستلزام والإشباع:</p>
+<p style="text-align:center" class="mono" dir="ltr">KB ⊨ α &nbsp;iff&nbsp; (KB ∧ ¬α) is unsatisfiable</p>
+<ol>
+<li>حوّل KB ∧ ¬α لـ CNF.</li>
+<li>طبّق الـ resolution على الأزواج اللي فيها literals متضادة.</li>
+<li>ضيف الـ clauses الجديدة.</li>
+<li>كمّل لحد ما: مفيش clauses جديدة تتضاف، أو توصل لـ <b>clause فاضية □</b> — ومعناها إن KB ⊨ α.</li>
+</ol>
+<h3>مثال السلايد (نفس Wumpus)</h3>
+<p>الـ KB: <span class="mono" dir="ltr">(B1,1 ⇔ (P1,2 ∨ P2,1)) ∧ ¬B1,1</span> والمطلوب إثبات <span class="mono" dir="ltr">α = ¬P1,2</span>. الخطوة الأولى: حوّل الـ KB لـ CNF (شيل ⇔، بعدين ⇒، بعدين de Morgan، بعدين وزّع)، وبعدها ابدأ الـ resolution على (KB ∧ ¬α).</p>
+<div class="warn" data-label="اللي بياخد الدرجة في السؤال المقالي"><p>لازم تكتب <b>الـ CNF</b> الأول (5 درجات)، وبعدين جدول resolution فيه كل خطوة ورقم الـ clauses اللي بتتحل مع بعض، وتنتهي بـ □ وتكتب: «empty clause ⇒ contradiction ⇒ KB ⊨ Q».</div><div class="sec-foot"><button class="mark" data-mark="l7-res" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-recap"><div class="sec-head"><span class="sec-num">13</span><h2>ملخص المحاضرة</h2></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>السؤال</th><th>الإجابة</th></tr></thead><tbody><tr><th class="txt">TELL و ASK؟</th><td class="txt">TELL تضيف جملة · ASK تستعلم · Inference تشتق جُمل جديدة</td></tr><tr><th class="txt">KB ⊨ α معناها؟</th><td class="txt">α صح في كل العوالم اللي الـ KB صح فيها (M(KB) ⊆ M(α))</td></tr><tr><th class="txt">Valid / Satisfiable / Unsatisfiable؟</th><td class="txt">صح في كل التفسيرات / في بعضها / في ولا واحد</td></tr><tr><th class="txt">CNF؟</th><td class="txt">AND لـ OR للـ literals · تحويل بأربع خطوات</td></tr><tr><th class="txt">Resolution؟</th><td class="txt">إثبات بالتناقض: KB ⊨ α لو KB ∧ ¬α غير قابلة للإشباع</td></tr><tr><th class="txt">علامة النجاح؟</th><td class="txt">الوصول لـ clause فاضية □</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="l7-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l7-qa"><div class="sec-head"><span class="sec-num">14</span><h2>أسئلة الامتحان بإجاباتها</h2></div><p class="mini">15 سؤال على الـ KB والمنطق والـ resolution. السؤال المقالي (CNF + resolution) محلول كامل في صفحة الأسئلة المقالية.</p><details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">In the knowledge-based agent, the operation …… adds a new sentence to the knowledge base.</span><span class="ask" dir="rtl"><b>المقصود:</b> إيه اسم العملية؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Infer</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Tell</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Ask</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Query</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>TELL</b> بتضيف جملة جديدة للـ KB. <b>ASK</b> بتستعلم، و<b>inference</b> بتشتق جُمل جديدة من الموجودة.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">A sentence is ………… if and only if it is true in every possible interpretation.</span><span class="ask" dir="rtl"><b>المقصود:</b> ده تعريف بالحرف من السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Satisfiable</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Unsatisfiable</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Valid</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Invalid</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Valid</b> = صح في كل التفسيرات. Satisfiable = صح في بعضها. Unsatisfiable = مش صح في أي واحد.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">A sentence is ………… if it is true in no interpretation.</span><span class="ask" dir="rtl"><b>المقصود:</b> التعريف التالت.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Satisfiable</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Unsatisfiable</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Valid</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Invalid</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Unsatisfiable</b> = مش صح في أي تفسير. ودي أساس الـ resolution، لأنه بيثبت إن KB ∧ ¬α غير قابلة للإشباع.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">A knowledge-based agent includes a knowledge base and:</span><span class="ask" dir="rtl"><b>المقصود:</b> الـ agent محتاج حاجة تانية جانب الـ KB.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">a search system</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">an inference system</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">a location system</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">an approval system</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Inference system</b>: الـ KB بتخزّن الجُمل، والاستدلال بيشتق منها الجديد.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">KB ⊨ α means that:</span><span class="ask" dir="rtl"><b>المقصود:</b> تعريف الاستلزام.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">α is true in at least one model of KB</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">α is true in all models in which KB is true</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">KB and α are both satisfiable</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">α can be derived in one step</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الاستلزام: α صح في <b>كل</b> العوالم اللي الـ KB صح فيها — يعني M(KB) ⊆ M(α).</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">The inference by truth tables for a knowledge base with n propositional symbols has complexity:</span><span class="ask" dir="rtl"><b>المقصود:</b> السلايد حسب الموديلات.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">O(n)</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">O(n²)</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">O(2<sup>n</sup>)</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">O(n log n)</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>بعدد الموديلات: <b>2<sup>n</sup></b>. في مثال Wumpus 3 متغيرات = 8 موديلات، وبعد الـ KB بقوا 128.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">The rule "α ⇒ β, α therefore β" is called:</span><span class="ask" dir="rtl"><b>المقصود:</b> اسم القاعدة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">And-elimination</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Modus ponens</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">De Morgan</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Contraposition</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Modus ponens</b>: لو α بتستلزم β و α صح، يبقى β صح.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">CNF (Conjunctive Normal Form) is:</span><span class="ask" dir="rtl"><b>المقصود:</b> تعريف السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A disjunction of conjunctions</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A conjunction of disjunctions of literals</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A single clause with one literal</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A truth table</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>CNF = <b>AND لـ OR للـ literals</b>: (A ∨ ¬B) ∧ (B ∨ ¬C ∨ ¬D). كل انفصال اسمه clause.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">The resolution inference rule applies to two clauses that contain:</span><span class="ask" dir="rtl"><b>المقصود:</b> شرط تطبيق الـ resolution.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The same literal twice</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Complementary literals</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only negated literals</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">At least three literals each</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ resolution بيشتغل على <b>literals متضادة</b>: A ∨ B مع ¬A ∨ C بتدي B ∨ C.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">The resolution algorithm works by:</span><span class="ask" dir="rtl"><b>المقصود:</b> الفكرة الأساسية.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Direct proof from the axioms</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Proof by contradiction</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Random search over models</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Backward chaining only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>إثبات بالتناقض</b>: KB ⊨ α لو وفقط لو (KB ∧ ¬α) غير قابلة للإشباع. بنضيف ¬α وبنشتق لحد الـ clause الفاضية.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">Which step is used first when converting a sentence with a biconditional (A ⇔ B) to CNF?</span><span class="ask" dir="rtl"><b>المقصود:</b> أول خطوة من الأربعة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Replace with (A ∨ B)</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Replace with (A ⇒ B) ∧ (B ⇒ A)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Apply De Morgan</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Apply distributivity</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الخطوة الأولى: <b>شيل الـ ⇔</b> بـ (A ⇒ B) ∧ (B ⇒ A)، وبعدها شيل الـ ⇒، وبعدها de Morgan، وبعدها التوزيع.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">¬(A ∧ B) is equivalent to:</span><span class="ask" dir="rtl"><b>المقصود:</b> قاعدة de Morgan.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">¬A ∧ ¬B</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">¬A ∨ ¬B</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A ∨ B</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A ∧ ¬B</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>de Morgan: ¬(A ∧ B) ≡ <b>¬A ∨ ¬B</b>، و¬(A ∨ B) ≡ ¬A ∧ ¬B.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">In the Wumpus world, the sensor that detects the wumpus in an adjacent square is:</span><span class="ask" dir="rtl"><b>المقصود:</b> من جدول الـ PEAS بتاع Wumpus.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Breeze</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Stench</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Glitter</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Bump</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Stench</b> = ريحة الوحش في المربعات المجاورة · Breeze = نسيم الحفرة · Glitter = لمعان الذهب في نفس المربع.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">The Wumpus world is described as:</span><span class="ask" dir="rtl"><b>المقصود:</b> من خصائص البيئة في السلايد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Fully observable, deterministic, dynamic</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Partially observable, deterministic, static, discrete</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Fully observable, stochastic, episodic</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Partially observable, stochastic, continuous</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: مش fully observable (إدراك محلي)، deterministic، مش episodic، static، discrete، single-agent.</p></div></details>
+<details class="qa-box" data-mcq="1" open><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">In the resolution algorithm, reaching the empty clause (□) means:</span><span class="ask" dir="rtl"><b>المقصود:</b> إشارة النجاح.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The knowledge base is inconsistent and useless</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A contradiction was derived, so KB ⊨ α</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The query is false</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The search must restart</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ clause الفاضية = تناقض بين KB و ¬α، ومعناه إن <b>KB ⊨ α</b>. وده اللي بتكتبه في آخر السؤال المقالي.</p></div></details><div class="sec-foot"><button class="mark" data-mark="l7-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><div class="foot"><p><b>المصدر:</b> سلايدز الدكتور للمحاضرة (محاضرة 7 · Knowledge-Based Agents) · 15 سؤال اختيار من متعدد بإجاباتهم.</p><div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div></div></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=3d4dbbf1"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>
