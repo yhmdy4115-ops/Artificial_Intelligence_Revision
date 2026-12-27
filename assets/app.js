@@ -647,3 +647,430 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
 })();
+
+/* ==========================================================================
+   v2 · progress, streaks and active-recall drills
+   ========================================================================== */
+(function () {
+  'use strict';
+  var LS = 'aifinal.v1.stats';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var PAGE = (document.body && document.body.getAttribute('data-page')) || '';
+
+  function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+  var S = load();
+  S.q = S.q || {}; S.days = S.days || {}; S.lecTotal = S.lecTotal || {};
+  if (!Object.keys(S.lecTotal).length) {
+    S.lecTotal = { l1: 24, l2: 26, l3: 25, l4: 27, l6: 23, l7: 27, l8: 27 };
+  }
+  if (!S.goal) S.goal = 20;
+
+  function ymd(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function today() { return S.days[ymd()] || { a: 0, c: 0 }; }
+  function streak() {
+    var n = 0, d = new Date();
+    if (!(S.days[ymd(d)] && S.days[ymd(d)].a > 0)) d.setDate(d.getDate() - 1);
+    while (S.days[ymd(d)] && S.days[ymd(d)].a > 0) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function qid(el) {
+    var t = el.querySelector('.en-q');
+    var s = (t ? t.textContent : (el.querySelector('summary') || el).textContent) || '';
+    var ots = $$('.opt', el).map(function (o) { return o.textContent.replace(/\s+/g, ' ').trim(); }).join('|');
+    s = (s + '|' + ots).replace(/\s+/g, ' ').trim().slice(0, 400);
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return 'q' + (h >>> 0).toString(36);
+  }
+  function lecOf(el) {
+    var s = el.closest ? el.closest('section.sec') : null;
+    if (!s) return '';
+    var m = /^(?:rv-)?l(\d)/.exec(s.id || '');
+    return m ? ('l' + m[1]) : '';
+  }
+
+  var LETTER = 'ABCDEFGH';
+  var cards = $$('details.qa-box[data-mcq]').map(function (b) {
+    var opts = $$('.opt', b), ans = -1;
+    opts.forEach(function (o, i) { if (o.classList.contains('right')) ans = i; });
+    return { el: b, id: qid(b), lec: lecOf(b), opts: opts, ans: ans };
+  }).filter(function (c) { return c.ans > -1; });
+
+  var seen = {};
+  cards = cards.filter(function (c) { if (seen[c.id]) return false; seen[c.id] = 1; return true; });
+
+  function optText(o) {
+    var parts = o.querySelectorAll('span'), out = '';
+    for (var i = 0; i < parts.length; i++) if (parts[i].className !== 'ltr') out += ' ' + parts[i].textContent;
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
+  function paintCard(c, ok, pick) {
+    c.el.classList.add('revealed');
+    c.el.setAttribute('data-state', ok ? 'right' : 'wrong');
+    if (!ok && pick > -1 && c.opts[pick]) {
+      c.opts[pick].classList.remove('right');
+      c.opts[pick].classList.add('wrong');
+    }
+    var sum = c.el.querySelector('summary');
+    if (sum && !sum.querySelector('.qdot')) {
+      var d = document.createElement('span'); d.className = 'qdot'; sum.appendChild(d);
+    }
+    var st = c.el.querySelector('.qstate');
+    if (st) {
+      st.hidden = false;
+      st.className = 'qstate ' + (ok ? 'ok' : 'no');
+      st.textContent = '';
+      var b = document.createElement('b');
+      b.textContent = ok ? 'صح ✓' : 'غلط ✕';
+      st.appendChild(b);
+      var sub = document.createElement('span');
+      sub.className = 'sub';
+      sub.textContent = ok ? 'ده الاختيار الصح' :
+        ('انت اخترت ' + LETTER.charAt(pick) + ' — الإجابة الصح ' + LETTER.charAt(c.ans) +
+         ' · ' + optText(c.opts[c.ans]));
+      st.appendChild(sub);
+    }
+  }
+
+  function record(c, i) {
+    var ok = i === c.ans;
+    var prev = S.q[c.id];
+    S.q[c.id] = { r: ok ? 1 : 0, p: i, t: Date.now(), l: c.lec || (prev && prev.l) || '' };
+    if (!prev || prev.d !== ymd()) {
+      var d = S.days[ymd()] || { a: 0, c: 0 };
+      d.a += 1; if (ok) d.c += 1;
+      S.days[ymd()] = d;
+      S.q[c.id].d = ymd();
+    }
+    save();
+    paintAll();
+  }
+
+  /* replay what he already answered */
+  cards.forEach(function (c) {
+    var rec = S.q[c.id];
+    if (!rec) { c.el.setAttribute('data-state', 'todo'); return; }
+    paintCard(c, rec.r === 1, typeof rec.p === 'number' ? rec.p : -1);
+  });
+
+  /* listen on every option (the base handler runs first) */
+  cards.forEach(function (c) {
+    c.opts.forEach(function (o, i) {
+      o.addEventListener('click', function () { record(c, i); });
+    });
+  });
+
+  /* ---------- counts ---------- */
+  function counts() {
+    var a = 0, ok = 0, wrong = 0, todo = 0;
+    cards.forEach(function (c) {
+      var r = S.q[c.id];
+      if (!r) { todo++; return; }
+      a++; if (r.r === 1) ok++; else wrong++;
+    });
+    return { a: a, ok: ok, wrong: wrong, todo: todo, n: cards.length };
+  }
+  function globalCounts() {
+    var a = 0, ok = 0, wrong = 0;
+    Object.keys(S.q).forEach(function (k) {
+      a++; if (S.q[k].r === 1) ok++; else wrong++;
+    });
+    return { a: a, ok: ok, wrong: wrong };
+  }
+
+  /* ---------- topbar ---------- */
+  var topbar = $('.topbar'), pill = $('.prog-pill');
+  var streakEl = null, goalEl = null;
+  if (topbar) {
+    streakEl = document.createElement('div');
+    streakEl.className = 'top-streak';
+    streakEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.2 3.8 5 5.2 5 9a5 5 0 0 1-10 0c0-2 .8-3.2 1.8-4.2.2 1.7.9 2.6 1.9 2.9C10.6 8 11 5.6 12 3z"/></svg><span class="tx">سلسلة</span> <b>0</b>';
+    streakEl.title = 'أيام متتابعة بتذاكر فيها';
+    goalEl = document.createElement('div');
+    goalEl.className = 'top-goal';
+    goalEl.innerHTML = '<span class="ring"></span><span class="tx">هدف اليوم</span> <b>0/20</b>';
+    goalEl.title = 'هدف اليوم — اضغط عشان تغيّره';
+    if (pill && pill.parentNode) {
+      pill.parentNode.insertBefore(streakEl, pill);
+      pill.parentNode.insertBefore(goalEl, pill);
+    } else {
+      topbar.appendChild(streakEl); topbar.appendChild(goalEl);
+    }
+  }
+  function paintTop() {
+    var st = streak(), t = today();
+    if (streakEl) {
+      streakEl.querySelector('b').textContent = st;
+      streakEl.classList.toggle('off', st === 0);
+    }
+    if (goalEl) {
+      var p = Math.min(100, Math.round(t.a / S.goal * 100));
+      goalEl.querySelector('b').textContent = t.a + '/' + S.goal;
+      var r = goalEl.querySelector('.ring');
+      if (r) r.style.setProperty('--p', p);
+      goalEl.classList.toggle('done', t.a >= S.goal);
+    }
+  }
+
+  /* ---------- page bar: sections read + questions answered ---------- */
+  function paintPageBar() {
+    $$('[data-pagebar]').forEach(function (bar) {
+      var key = bar.getAttribute('data-pagebar');
+      var marks = {};
+      try { marks = JSON.parse(localStorage.getItem('aifinal.v1.marks')) || {}; } catch (e) {}
+      var secIds = $$('section.sec[id]').map(function (s) { return s.id; })
+        .filter(function (id) { return id.indexOf(key + '-') === 0; });
+      var done = secIds.filter(function (id) { return !!marks[id]; }).length;
+      var c = counts();
+      var total = secIds.length + c.n;
+      var got = done + c.a;
+      var p = total ? Math.round(got / total * 100) : 0;
+      var i = bar.querySelector('i'); if (i) i.style.width = p + '%';
+      var lbl = bar.parentNode.querySelector('[data-pagelabel]');
+      if (lbl) lbl.textContent = p + '%' + (c.n ? ' · ' + c.a + '/' + c.n + ' سؤال' : '');
+    });
+  }
+  $$('.mark').forEach(function (b) { b.addEventListener('click', function () { setTimeout(paintPageBar, 0); }); });
+
+  /* ---------- remember where he stopped ---------- */
+  function saveLast() {
+    S.last = { p: PAGE, t: Date.now(), s: Math.round((window.scrollY || 0)) };
+    save();
+  }
+  if (PAGE && PAGE !== 'index') {
+    var lt = null;
+    window.addEventListener('scroll', function () {
+      if (lt) return;
+      lt = setTimeout(function () { lt = null; saveLast(); }, 1500);
+    }, { passive: true });
+    window.addEventListener('pagehide', saveLast);
+  }
+
+  /* ---------- the review bank is the source of totals ---------- */
+  if (PAGE === 'review' && cards.length) {
+    S.total = cards.length;
+    var per = {};
+    cards.forEach(function (c) { if (c.lec) per[c.lec] = (per[c.lec] || 0) + 1; });
+    S.lecTotal = per;
+    save();
+  }
+
+  /* ---------- review toolbar: filter + quick quiz ---------- */
+  var LEC_NAME = {
+    'lecture-1': 'محاضرة 1 · مقدمة', 'lecture-2': 'محاضرة 2 · Uninformed',
+    'lecture-3': 'محاضرة 3 · Informed', 'lecture-4': 'محاضرة 4 · Adversarial',
+    'lecture-6': 'محاضرة 6 · Local و GA', 'lecture-7': 'محاضرة 7 · Logic',
+    'lecture-8': 'محاضرة 8 · Learning', 'review': 'بنك الأسئلة', 'midterms': 'الميدتيرمات محلولة',
+    'essays': 'الأسئلة المقالية', 'past-papers': 'امتحانات سابقة', 'final': 'مراجعة الفاينل'
+  };
+  var LEC_COL = {
+    l1: ['#3ec6ff', '#0284c7'], l2: ['#a78bfa', '#7c3aed'], l3: ['#4ade80', '#16a34a'],
+    l4: ['#fb7185', '#e11d48'], l6: ['#fbbf24', '#f59e0b'], l7: ['#2dd4bf', '#0d9488'],
+    l8: ['#f472b6', '#db2777']
+  };
+
+  var mode = 'all', quizSet = null;
+
+  function applyView() {
+    if (!cards.length) return;
+    var show = {};
+    if (quizSet) {
+      quizSet.forEach(function (c) { show[c.id] = 1; });
+    } else {
+      cards.forEach(function (c) {
+        var r = S.q[c.id];
+        if (mode === 'all') show[c.id] = 1;
+        else if (mode === 'wrong') { if (r && r.r === 0) show[c.id] = 1; }
+        else if (mode === 'todo') { if (!r) show[c.id] = 1; }
+      });
+    }
+    var shown = 0;
+    cards.forEach(function (c) {
+      var on = !!show[c.id];
+      c.el.classList.toggle('hide', !on);
+      if (on) shown++;
+    });
+    $$('section.sec[id]').forEach(function (s) {
+      var inner = $$('details.qa-box[data-mcq]', s);
+      if (!inner.length) return;
+      var any = inner.some(function (b) { return !b.classList.contains('hide'); });
+      s.classList.toggle('hide', !any);
+    });
+    var info = $('#rvCount');
+    if (info) info.textContent = shown === cards.length ? ('كل الـ ' + cards.length + ' سؤال ظاهرين') : ('بيظهرلك ' + shown + ' من ' + cards.length + ' سؤال');
+    var empty = $('#rvEmpty');
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  function buildToolbar() {
+    if (PAGE !== 'review' || !cards.length) return;
+    var heroEl = $('.hero');
+    var bar = document.createElement('div');
+    bar.className = 'rv-bar';
+    bar.innerHTML =
+      '<button class="rv-chip" data-m="all" aria-pressed="true">الكل <b>' + cards.length + '</b></button>' +
+      '<button class="rv-chip red" data-m="wrong" aria-pressed="false">غلطت فيه <b>0</b></button>' +
+      '<button class="rv-chip grey" data-m="todo" aria-pressed="false">مش مجاوب <b>0</b></button>' +
+      '<button class="rv-chip" id="rvQuiz">اختبار سريع · 20 سؤال</button>' +
+      '<span class="rv-legend"><span class="l-ok"><i></i>صح</span><span class="l-no"><i></i>غلط</span><span class="l-td"><i></i>لسه</span></span>';
+    var count = document.createElement('p');
+    count.className = 'mini'; count.id = 'rvCount'; count.style.margin = '0 0 10px';
+    var empty = document.createElement('div');
+    empty.className = 'rv-empty'; empty.id = 'rvEmpty'; empty.hidden = true;
+    empty.textContent = 'مفيش أسئلة في الفلتر ده. جرّب «الكل» أو حل شوية أسئلة الأول.';
+
+    if (heroEl && heroEl.parentNode) {
+      heroEl.parentNode.insertBefore(bar, heroEl.nextSibling);
+      bar.parentNode.insertBefore(count, bar.nextSibling);
+      count.parentNode.insertBefore(empty, count.nextSibling);
+    }
+
+    $$('.rv-chip[data-m]', bar).forEach(function (b) {
+      b.addEventListener('click', function () {
+        mode = b.getAttribute('data-m'); quizSet = null;
+        $$('.rv-chip[data-m]', bar).forEach(function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        applyView();
+      });
+    });
+    var qb = $('#rvQuiz', bar);
+    if (qb) qb.addEventListener('click', function () {
+      var pool = cards.filter(function (c) { var r = S.q[c.id]; return !r || r.r === 0; });
+      if (!pool.length) pool = cards.slice();
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+      }
+      quizSet = pool.slice(0, Math.min(20, pool.length));
+      mode = 'quiz';
+      $$('.rv-chip[data-m]', bar).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      qb.setAttribute('aria-pressed', 'true');
+      applyView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function paintToolbar() {
+    var c = counts();
+    var wb = $('.rv-chip[data-m="wrong"] b'), tb = $('.rv-chip[data-m="todo"] b');
+    if (wb) wb.textContent = c.wrong;
+    if (tb) tb.textContent = c.todo;
+  }
+
+  /* ---------- floating drill ---------- */
+  function paintFab() {
+    var g = globalCounts();
+    var fab = $('#drillFab');
+    if (!fab) {
+      if (PAGE === 'review' || PAGE === 'index' || !g.wrong) return;
+      fab = document.createElement('a');
+      fab.id = 'drillFab'; fab.className = 'drill-fab';
+      fab.href = 'review.html?drill=wrong';
+      document.body.appendChild(fab);
+    }
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg> راجع غلطاتك <b>' + g.wrong + '</b>';
+    fab.classList.toggle('zero', !g.wrong);
+  }
+
+  /* ---------- home: progress panel ---------- */
+  function buildHome() {
+    if (PAGE !== 'index') return;
+    var heroEl = $('.hero');
+    if (!heroEl || !heroEl.parentNode) return;
+    var g = globalCounts(), total = S.total || 179;
+    var acc = g.a ? Math.round(g.ok / g.a * 100) : 0;
+    var t = today(), st = streak();
+
+    var rows = '';
+    var order = ['l1', 'l2', 'l3', 'l4', 'l6', 'l7', 'l8'];
+    var keyOf = { l1: 'lecture-1', l2: 'lecture-2', l3: 'lecture-3', l4: 'lecture-4', l6: 'lecture-6', l7: 'lecture-7', l8: 'lecture-8' };
+    order.forEach(function (k) {
+      var tot = S.lecTotal[k] || 0;
+      if (!tot) return;
+      var got = 0;
+      Object.keys(S.q).forEach(function (q) { if (S.q[q].l === k) got++; });
+      var pc = Math.round(got / tot * 100);
+      var col = LEC_COL[k] || ['#ffb545', '#ff7a1a'];
+      rows += '<div class="hp-row"><span class="nm"><a href="' + keyOf[k] + '.html" style="color:inherit;text-decoration:none">' +
+        LEC_NAME[keyOf[k]] + '</a></span><span class="tr"><i style="width:' + pc + '%;--c1:' + col[0] + ';--c2:' + col[1] + '"></i></span>' +
+        '<span class="pc">' + got + '/' + tot + '</span></div>';
+    });
+
+    var lastHref = 'lecture-1.html', lastTxt = 'ابدأ من المحاضرة الأولى';
+    if (S.last && S.last.p && LEC_NAME[S.last.p]) {
+      lastHref = S.last.p + '.html';
+      lastTxt = 'كمّل من ' + LEC_NAME[S.last.p];
+    }
+
+    var box = document.createElement('section');
+    box.className = 'sec';
+    box.id = 'i-progress';
+    box.innerHTML =
+      '<div class="sec-head"><span class="sec-num">00</span><h2>تقدمك</h2></div>' +
+      '<div class="hp"><div class="hp-top">' +
+        '<div class="hp-cell"><span class="k">أسئلة جاوبتها</span><b>' + g.a + '<small> / ' + total + '</small></b><span class="s">' + Math.round(g.a / total * 100) + '% من البنك</span></div>' +
+        '<div class="hp-cell"><span class="k">إجابات صح</span><b>' + g.ok + '</b><span class="s">دقة ' + acc + '%</span></div>' +
+        '<div class="hp-cell"><span class="k">غلطت فيه</span><b>' + g.wrong + '</b><span class="s">' + (g.wrong ? 'دوس «راجع غلطاتك»' : 'نضيف لحد دلوقتي') + '</span></div>' +
+        '<div class="hp-cell"><span class="k">سلسلة الأيام</span><b>' + st + '</b><span class="s">' + (st ? 'يوم ورا يوم' : 'ابدأ النهاردة') + '</span></div>' +
+        '<div class="hp-cell"><span class="k">هدف اليوم</span><b>' + t.a + '<small> / ' + S.goal + '</small></b><span class="s">' + Math.min(100, Math.round(t.a / S.goal * 100)) + '% خلص</span></div>' +
+      '</div>' +
+      '<div class="hp-rows">' + rows + '</div>' +
+      '<div class="hp-cta">' +
+        '<a class="btn-acc" href="' + lastHref + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> ' + lastTxt + '</a>' +
+        '<a class="btn-acc ghost" href="review.html?drill=wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg> راجع اللي غلطت فيه (' + g.wrong + ')</a>' +
+        '<a class="btn-acc ghost" href="review.html?quiz=20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> اختبار سريع 20 سؤال</a>' +
+        '<span class="goal-set">هدف اليوم: <button type="button" data-g="-5">−</button><b>' + S.goal + '</b><button type="button" data-g="5">+</button> سؤال</span>' +
+      '</div></div>' +
+      (st >= 2 ? '<div class="streak-strip"><span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.2 3.8 5 5.2 5 9a5 5 0 0 1-10 0c0-2 .8-3.2 1.8-4.2.2 1.7.9 2.6 1.9 2.9C10.6 8 11 5.6 12 3z"/></svg> ' + st + '</span><span>أيام ورا بعض. متكسرش السلسلة النهاردة — ' + Math.max(0, S.goal - t.a) + ' سؤال كمان وتخلص هدف اليوم.</span></div>' : '');
+    heroEl.parentNode.insertBefore(box, heroEl.nextSibling);
+
+    $$('.goal-set button', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = parseInt(b.getAttribute('data-g'), 10);
+        S.goal = Math.max(5, Math.min(200, S.goal + d));
+        save(); buildHomeRefresh();
+      });
+    });
+
+    var first = $('#i-start');
+    if (first) { /* keep the rest of the page untouched */ }
+  }
+
+  function buildHomeRefresh() {
+    var old = $('#i-progress');
+    if (old) old.parentNode.removeChild(old);
+    buildHome();
+    paintTop();
+  }
+
+  /* ---------- boot ---------- */
+  function paintAll() {
+    paintTop(); paintPageBar(); paintToolbar(); paintFab();
+  }
+
+  buildToolbar();
+  buildHome();
+
+  /* deep links: ?drill=wrong | ?quiz=20 */
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    if (PAGE === 'review' && qs.get('drill') === 'wrong') {
+      var b = $('.rv-chip[data-m="wrong"]');
+      if (b) b.click();
+      var fb = $('.rv-chip[data-m="wrong"]');
+      if (fb) fb.scrollIntoView({ block: 'center' });
+    } else if (PAGE === 'review' && qs.get('quiz')) {
+      var qb = $('#rvQuiz'); if (qb) qb.click();
+    }
+  } catch (e) {}
+
+  applyView();
+  paintAll();
+  setTimeout(paintAll, 300);
+})();
