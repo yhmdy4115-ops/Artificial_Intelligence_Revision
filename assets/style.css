@@ -1753,3 +1753,22 @@ details.qa-box[data-state="wrong"] .qdot{background:var(--no); border-color:var(
 .streak-strip .big svg{width:17px; height:17px; color:var(--amber); vertical-align:-3px}
 .top-goal.done{border-color:rgba(46,230,160,.55); background:rgba(46,230,160,.14)}
 .top-goal.done b{color:#c8ffe8}
+
+/* ==================== math typography: fractions, roots, exponents ==================== */
+/* .fx = one formula run kept left-to-right inside Arabic text */
+.fx{direction:ltr; unicode-bidi:isolate}
+.frac{
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+  vertical-align:middle; direction:ltr; unicode-bidi:isolate;
+  margin:0 .32em; line-height:1.18; font-size:.95em; position:relative; top:-.06em;
+}
+.frac > .n{padding:0 .34em .1em; border-bottom:1.2px solid currentColor; text-align:center}
+.frac > .d{padding:.1em .34em 0; text-align:center}
+.sqrt{display:inline-flex; align-items:flex-start; direction:ltr; unicode-bidi:isolate; vertical-align:middle; margin:0 .1em}
+.sqrt > .sg{line-height:1; font-size:1.65em; margin-right:-.14em; transform:translateY(-.03em)}
+.sqrt > .rd{border-top:1.3px solid currentColor; padding:.16em .1em 0 .05em; white-space:nowrap}
+sup{font-size:.7em; line-height:0; vertical-align:super}
+/* a number with a percent sign stays one left-to-right unit inside Arabic text */
+.nib{display:inline-block; direction:ltr; unicode-bidi:isolate}
+
+[data-pagelabel]{display:inline-block; direction:ltr; unicode-bidi:isolate}
